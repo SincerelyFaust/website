@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* next-themes adds the `dark` class to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+}
