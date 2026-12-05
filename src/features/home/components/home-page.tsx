@@ -33,14 +33,18 @@ type SocialLink = Readonly<{
   href: string;
 }>;
 
+type ProjectInstall = Readonly<
+  | { type: "command"; command: string }
+  | { type: "links"; links: readonly SocialLink[] }
+>;
+
 type OpenSourceProject = Readonly<{
   name: string;
   category: string;
   description: string;
   detail: string;
   kind: string;
-  commandLabel?: string;
-  command?: string;
+  install?: ProjectInstall;
   links: readonly SocialLink[];
 }>;
 
@@ -76,8 +80,21 @@ const PROJECTS: readonly OpenSourceProject[] = [
     description:
       "An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards.",
     detail:
-      "Build a personal library of favourite songs and saved lyrics on Android and iOS, without an account.",
+      "Build a personal library of favourite songs and saved lyrics on Android and iOS, without an account. The iOS download requires sideloading.",
     kind: "MOBILE APP",
+    install: {
+      type: "links",
+      links: [
+        {
+          label: "Android (.apk)",
+          href: "https://github.com/SincerelyFaust/aftertone/releases/latest/download/Aftertone.apk",
+        },
+        {
+          label: "iOS (.ipa)",
+          href: "https://github.com/SincerelyFaust/aftertone/releases/latest/download/Aftertone.ipa",
+        },
+      ],
+    },
     links: [{ label: "GitHub", href: "https://github.com/SincerelyFaust/aftertone" }],
   },
   {
@@ -88,8 +105,7 @@ const PROJECTS: readonly OpenSourceProject[] = [
     detail:
       "Use the ready-to-use component or the headless hook when you want full control over the UI.",
     kind: "NPM PACKAGE",
-    commandLabel: "INSTALL",
-    command: "npm install react-fit-list",
+    install: { type: "command", command: "npm install react-fit-list" },
     links: [
       { label: "Live demo", href: "https://sincerelyfaust.github.io/react-fit-list/" },
       { label: "GitHub", href: "https://github.com/SincerelyFaust/react-fit-list" },
@@ -320,20 +336,35 @@ function ProjectGallery() {
                 <p className="mt-3 text-xs leading-[1.8] text-zinc-500 dark:text-zinc-400">
                   {project.detail}
                 </p>
-                {project.command && (
+                {project.install && (
                   <div className="mt-7 border-y border-zinc-200 py-5 dark:border-zinc-700">
                     <p className="mb-3 font-mono text-[10px] font-medium tracking-[.075em] text-zinc-500 dark:text-zinc-400">
-                      {project.commandLabel}
+                      INSTALL
                     </p>
-                    <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-zinc-950 dark:text-zinc-100">
-                      {project.command}
-                    </code>
+                    {project.install.type === "command" ? (
+                      <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-zinc-950 dark:text-zinc-100">
+                        {project.install.command}
+                      </code>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-x-7 gap-y-2">
+                        {project.install.links.map((link) => (
+                          <ActionAnchor
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {link.label}
+                          </ActionAnchor>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
                 <div
                   className={cn(
                     "mt-auto flex flex-wrap items-center gap-x-7 gap-y-2",
-                    project.command ? "pt-3" : "pt-7",
+                    project.install ? "pt-3" : "pt-7",
                   )}
                 >
                   {project.links.map((link) => (
