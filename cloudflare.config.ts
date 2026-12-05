@@ -5,6 +5,9 @@ export default defineConfig({
     name: "website",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-05",
+    domains: ["marinhedes.com"],
+    workersDev: true,
+    previewUrls: true,
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",

@@ -10,7 +10,7 @@ export const SOCIAL_IMAGE = {
   height: 2514,
 } as const;
 
-const DEFAULT_SITE_URL = "https://www.marinhedes.com";
+const DEFAULT_SITE_URL = "https://marinhedes.com";
 
 export function getSiteUrl(): URL {
   const value = process.env.SITE_URL || DEFAULT_SITE_URL;

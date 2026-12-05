@@ -2,7 +2,7 @@
 
 Personal portfolio website built with React, TypeScript, and the Next.js App Router, running on Cloudflare Workers via vinext.
 
-**Live:** [marinhedes.com](https://www.marinhedes.com) · [sincerelyfaust.com](https://sincerelyfaust.com)
+**Live:** [marinhedes.com](https://marinhedes.com) · [sincerelyfaust.com](https://sincerelyfaust.com)
 
 ## Tech Stack
 
@@ -45,7 +45,9 @@ pnpm deploy:vinext
 
 The deployment script builds the application. For Cloudflare Git integration, use `pnpm run deploy:vinext` as the deploy command and leave the separate build command empty. Use `main` as the production branch if that is your repository's production branch.
 
-`SITE_URL` optionally overrides the canonical production origin; see `.env.example`. The default is `https://www.marinhedes.com`.
+The Worker custom domain is declared in `cloudflare.config.ts`. Redirects from `www.marinhedes.com` and `sincerelyfaust.com` are managed by Cloudflare Redirect Rules, not by the application.
+
+`SITE_URL` optionally overrides the canonical production origin; see `.env.example`. The default is `https://marinhedes.com`.
 
 ## Available Scripts
 
@@ -64,7 +66,7 @@ The deployment script builds the application. For Cloudflare Git integration, us
 | `pnpm format` | Format code with Prettier |
 | `pnpm check` | Run code quality checks |
 
-The original Next.js toolchain remains available until the Workers deployment has been verified.
+The original Next.js toolchain remains available as a local fallback.
 
 ## Project Structure
 
