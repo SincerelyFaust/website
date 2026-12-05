@@ -1,14 +1,15 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import Image from "next/image";
 
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
+import useEmblaCarousel from "embla-carousel-react";
 
 import ThemeToggle from "@/components/theme/theme-toggle";
-import ActionLink, { ActionAnchor } from "@/components/ui/action-link";
+import { ActionAnchor } from "@/components/ui/action-link";
 
 import { cn } from "@/lib/utils";
 
@@ -32,15 +33,15 @@ type SocialLink = Readonly<{
   href: string;
 }>;
 
-type NpmPackage = Readonly<{
+type OpenSourceProject = Readonly<{
   name: string;
   category: string;
   description: string;
   detail: string;
-  install: string;
-  github: string;
-  npm: string;
-  demo: string;
+  kind: string;
+  commandLabel?: string;
+  command?: string;
+  links: readonly SocialLink[];
 }>;
 
 type Appearance = Readonly<{
@@ -68,7 +69,17 @@ const SOCIAL: readonly SocialLink[] = [
   { label: "Instagram", href: "/instagram" },
 ];
 
-const PACKAGES: readonly NpmPackage[] = [
+const PROJECTS: readonly OpenSourceProject[] = [
+  {
+    name: "Aftertone",
+    category: "FLUTTER / DART",
+    description:
+      "An open-source lyrics app for discovering songs, saving meaningful lyrics, and creating shareable lyric cards.",
+    detail:
+      "Build a personal library of favourite songs and saved lyrics on Android and iOS, without an account.",
+    kind: "MOBILE APP",
+    links: [{ label: "GitHub", href: "https://github.com/SincerelyFaust/aftertone" }],
+  },
   {
     name: "react-fit-list",
     category: "REACT / TYPESCRIPT",
@@ -76,10 +87,14 @@ const PACKAGES: readonly NpmPackage[] = [
       "A headless React utility for responsive lists that collapses overflowing items into a customizable disclosure.",
     detail:
       "Use the ready-to-use component or the headless hook when you want full control over the UI.",
-    install: "npm install react-fit-list",
-    github: "https://github.com/SincerelyFaust/react-fit-list",
-    npm: "https://www.npmjs.com/package/react-fit-list",
-    demo: "https://sincerelyfaust.github.io/react-fit-list/",
+    kind: "NPM PACKAGE",
+    commandLabel: "INSTALL",
+    command: "npm install react-fit-list",
+    links: [
+      { label: "Live demo", href: "https://sincerelyfaust.github.io/react-fit-list/" },
+      { label: "GitHub", href: "https://github.com/SincerelyFaust/react-fit-list" },
+      { label: "npm", href: "https://www.npmjs.com/package/react-fit-list" },
+    ],
   },
 ];
 
@@ -200,6 +215,194 @@ function SectionIntro({ number, label, headingId, children, size = "default" }: 
       >
         {children}
       </h2>
+    </div>
+  );
+}
+
+/** One project at a time, with swipe gestures and numbered navigation. */
+function ProjectGallery() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    loop: false,
+    duration: 0,
+    watchDrag: false,
+  });
+  const [activeIndex, setActiveIndex] = useState(0);
+  const gestureStart = useRef<{ x: number; y: number; pointerId: number } | null>(null);
+  const suppressClick = useRef(false);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const onSelect = () => setActiveIndex(emblaApi.selectedScrollSnap());
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
+
+    return () => {
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
+    };
+  }, [emblaApi]);
+
+  const navigationClassName =
+    "flex size-11 cursor-pointer items-center justify-center rounded border border-zinc-300 text-sm hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:border-zinc-700 dark:hover:bg-zinc-800 dark:disabled:hover:bg-transparent";
+
+  return (
+    <div
+      className="min-w-0"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Open source projects"
+    >
+      <div
+        ref={emblaRef}
+        className="[touch-action:pan-y_pinch-zoom] overflow-hidden"
+        onPointerDown={(event) => {
+          if (!event.isPrimary || event.button !== 0) return;
+          suppressClick.current = false;
+          gestureStart.current = {
+            x: event.clientX,
+            y: event.clientY,
+            pointerId: event.pointerId,
+          };
+        }}
+        onPointerUp={(event) => {
+          const start = gestureStart.current;
+          if (!start || start.pointerId !== event.pointerId) return;
+          gestureStart.current = null;
+
+          const dx = event.clientX - start.x;
+          const dy = event.clientY - start.y;
+          if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
+
+          suppressClick.current = true;
+          if (dx < 0) emblaApi?.scrollNext(true);
+          else emblaApi?.scrollPrev(true);
+        }}
+        onPointerCancel={() => {
+          gestureStart.current = null;
+        }}
+        onPointerLeave={(event) => {
+          if (event.pointerType === "mouse") gestureStart.current = null;
+        }}
+        onClickCapture={(event) => {
+          if (!suppressClick.current || event.detail === 0) return;
+          suppressClick.current = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+        onDragStart={(event) => event.preventDefault()}
+      >
+        <div className="flex [touch-action:pan-y_pinch-zoom] items-stretch gap-4">
+          {PROJECTS.map((project, index) => (
+            <div
+              key={project.name}
+              className="min-w-0 flex-[0_0_100%]"
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${index + 1} of ${PROJECTS.length}: ${project.name}`}
+              inert={index !== activeIndex}
+            >
+              <article className="flex h-full flex-col rounded-md border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-700 dark:bg-zinc-900">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[.075em] text-zinc-500 dark:text-zinc-400">
+                  <span>{project.category}</span>
+                  <span>
+                    {String(index + 1).padStart(2, "0")} / {project.kind}
+                  </span>
+                </div>
+                <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
+                  {project.name}
+                </h3>
+                <p className="text-sm leading-[1.85] text-zinc-700 dark:text-zinc-300">
+                  {project.description}
+                </p>
+                <p className="mt-3 text-xs leading-[1.8] text-zinc-500 dark:text-zinc-400">
+                  {project.detail}
+                </p>
+                {project.command && (
+                  <div className="mt-7 border-y border-zinc-200 py-5 dark:border-zinc-700">
+                    <p className="mb-3 font-mono text-[10px] font-medium tracking-[.075em] text-zinc-500 dark:text-zinc-400">
+                      {project.commandLabel}
+                    </p>
+                    <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-zinc-950 dark:text-zinc-100">
+                      {project.command}
+                    </code>
+                  </div>
+                )}
+                <div
+                  className={cn(
+                    "mt-auto flex flex-wrap items-center gap-x-7 gap-y-2",
+                    project.command ? "pt-3" : "pt-7",
+                  )}
+                >
+                  {project.links.map((link) => (
+                    <ActionAnchor
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {link.label}
+                    </ActionAnchor>
+                  ))}
+                </div>
+              </article>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-5">
+        <button
+          type="button"
+          className={navigationClassName}
+          aria-label="Previous project"
+          disabled={!emblaApi || activeIndex === 0}
+          onClick={() => emblaApi?.scrollPrev(true)}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+        <span
+          className="min-w-12 text-center font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {activeIndex + 1} / {PROJECTS.length}
+        </span>
+        <button
+          type="button"
+          className={navigationClassName}
+          aria-label="Next project"
+          disabled={!emblaApi || activeIndex === PROJECTS.length - 1}
+          onClick={() => emblaApi?.scrollNext(true)}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }
@@ -343,47 +546,7 @@ export default function Home() {
               Explore my GitHub
             </ActionAnchor>
           </div>
-          <div className="space-y-5">
-            {PACKAGES.map((pkg, index) => (
-              <article
-                key={pkg.name}
-                className="rounded-md border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-700 dark:bg-zinc-900"
-              >
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[.075em] text-zinc-500 dark:text-zinc-400">
-                  <span>{pkg.category}</span>
-                  <span>{String(index + 1).padStart(2, "0")} / NPM PACKAGE</span>
-                </div>
-                <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
-                  {pkg.name}
-                </h3>
-                <p className="text-sm leading-[1.85] text-zinc-700 dark:text-zinc-300">
-                  {pkg.description}
-                </p>
-                <p className="mt-3 text-xs leading-[1.8] text-zinc-500 dark:text-zinc-400">
-                  {pkg.detail}
-                </p>
-                <div className="mt-7 border-y border-zinc-200 py-5 dark:border-zinc-700">
-                  <p className="mb-3 font-mono text-[10px] font-medium tracking-[.075em] text-zinc-500 dark:text-zinc-400">
-                    INSTALL
-                  </p>
-                  <code className="block overflow-x-auto font-mono text-xs leading-6 text-zinc-950 dark:text-zinc-100">
-                    {pkg.install}
-                  </code>
-                </div>
-                <div className="flex flex-wrap items-center gap-x-7 gap-y-2 pt-3">
-                  <ActionAnchor href={pkg.demo} target="_blank" rel="noopener noreferrer">
-                    Live demo
-                  </ActionAnchor>
-                  <ActionAnchor href={pkg.github} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </ActionAnchor>
-                  <ActionAnchor href={pkg.npm} target="_blank" rel="noopener noreferrer">
-                    npm
-                  </ActionAnchor>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProjectGallery />
         </HomeSection>
 
         <HomeSection id="appearances" headingId="appearances-title">
