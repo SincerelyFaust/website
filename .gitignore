@@ -12,12 +12,8 @@
 next-env.d.ts
 *.tsbuildinfo
 
-# Testing
-/coverage/
-
 # Local environment and secrets
 .env*
-!.env.example
 .dev.vars*
 *.pem
 

@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 
-import { getSiteUrl } from "@/lib/seo";
+import { site } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = getSiteUrl();
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: new URL("/sitemap.xml", base).toString(),
+    sitemap: new URL("/sitemap.xml", site.url).toString(),
   };
 }

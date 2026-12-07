@@ -1,17 +1,12 @@
 "use client";
 
-import ThemeProvider from "@/components/theme/theme-provider";
+import ThemeProvider from "@/components/providers/theme-provider";
 
-import ErrorContent from "@/features/errors/components/error-content";
+import ErrorContent, { type ErrorPageProps } from "./_components/error-content";
 
 import "./globals.css";
 
-export default function GlobalError({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function GlobalError({ reset }: ErrorPageProps) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100">

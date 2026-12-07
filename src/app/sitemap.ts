@@ -1,10 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { getSiteUrl } from "@/lib/seo";
+import { site } from "@/config/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = getSiteUrl();
-  return [
-    { url: new URL("/", base).toString(), changeFrequency: "monthly", priority: 1 },
-  ];
+  return [{ url: new URL("/", site.url).toString(), changeFrequency: "monthly", priority: 1 }];
 }

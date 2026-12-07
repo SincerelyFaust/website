@@ -1,13 +1,8 @@
 "use client";
 
-import ErrorContent from "@/features/errors/components/error-content";
+import ErrorContent, { type ErrorPageProps } from "./_components/error-content";
 
-export default function Error({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function Error({ reset }: ErrorPageProps) {
   return (
     <ErrorContent
       eyebrow="ERROR / SOMETHING WENT WRONG"

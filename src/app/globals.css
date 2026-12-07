@@ -4,6 +4,6 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: var(--font-dm-sans);
-  --font-mono: var(--font-ibm-plex-mono);
+  --font-sans: var(--font-dm-sans, ui-sans-serif), system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono, ui-monospace), monospace;
 }

@@ -12,12 +12,17 @@ export default defineConfig({
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*"],
+      runWorkerFirst: [
+        "/*",
+        "!/_next/static/*",
+        "!/*/_next/static/*",
+        "!/images/*",
+        "!/site.webmanifest",
+      ],
     },
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
-      SITE_URL: bindings.text(process.env.SITE_URL || "https://marinhedes.com"),
     },
   }),
 });

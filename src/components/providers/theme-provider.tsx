@@ -4,9 +4,8 @@ import type { ComponentProps } from "react";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-export default function ThemeProvider({
-  children,
-  ...props
-}: ComponentProps<typeof NextThemesProvider>) {
+type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
+
+export default function ThemeProvider({ children, ...props }: ThemeProviderProps) {
   return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
 }

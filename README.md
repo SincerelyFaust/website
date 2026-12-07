@@ -18,11 +18,20 @@ My personal website built with React, TypeScript, vinext, and Tailwind CSS, host
 Use the Node.js version in `.nvmrc` and the pnpm version in `package.json`.
 
 ```bash
-pnpm install
+pnpm install --no-frozen-lockfile
 pnpm dev
 ```
 
 Open [localhost:3001](http://localhost:3001).
+
+## Build and Deploy
+
+```bash
+pnpm build
+pnpm deploy
+```
+
+The production URL is configured in `src/config/site.ts`, redirects in `next.config.ts`, and the Worker and its custom domain in `cloudflare.config.ts`.
 
 ## Project Structure
 
@@ -30,17 +39,20 @@ Open [localhost:3001](http://localhost:3001).
 src/
 ├── app/          # Routes, layouts, and metadata
 ├── components/   # Shared UI components
-├── features/     # Feature-specific components
+├── config/       # Site and route configuration
+├── features/     # Feature-specific components and data
 └── lib/          # Shared utilities
 ```
 
 ## Scripts
 
-| Command | Description |
-| --- | --- |
-| `pnpm dev` | Start development server |
-| `pnpm build` | Build for production |
-| `pnpm start` | Preview production build |
-| `pnpm deploy` | Deploy to Cloudflare Workers |
-| `pnpm check` | Run code quality checks |
-| `pnpm format` | Format code |
+| Command                | Description                  |
+| ---------------------- | ---------------------------- |
+| `pnpm dev`             | Start development server     |
+| `pnpm build`           | Build for production         |
+| `pnpm start`           | Preview production build     |
+| `pnpm deploy`          | Deploy to Cloudflare Workers |
+| `pnpm check`           | Run code quality checks      |
+| `pnpm check:build`     | Run quality checks and build |
+| `pnpm typecheck:watch` | Watch TypeScript errors      |
+| `pnpm format`          | Format code                  |

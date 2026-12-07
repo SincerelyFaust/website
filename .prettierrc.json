@@ -18,6 +18,7 @@
     "<THIRD_PARTY_MODULES>",
     "^@/components/(.*)$",
     "^@/features/(.*)$",
+    "^@/config/(.*)$",
     "^@/lib/(.*)$",
     "^@/(.*)$",
     "^[./]"

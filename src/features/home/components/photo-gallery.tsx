@@ -39,12 +39,17 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-1.5 sm:gap-2" aria-label={`${conference} photos`}>
+      <div
+        className="grid grid-cols-3 gap-1.5 sm:gap-2"
+        role="group"
+        aria-label={`${conference} photos`}
+      >
         {images.map((photo, index) => (
           <button
             className="group relative aspect-[1.35] cursor-pointer overflow-hidden rounded-sm bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-800"
             key={photo.src}
             type="button"
+            aria-haspopup="dialog"
             aria-label={`View photo ${index + 1}: ${photo.caption}`}
             onClick={() => openImage(photo)}
           >
@@ -58,7 +63,9 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[10px] text-zinc-500">Select a photo to view it larger.</p>
+      <p className="mt-3 text-[10px] text-zinc-500 dark:text-zinc-400">
+        Select a photo to view it larger.
+      </p>
 
       <dialog
         ref={dialogRef}
@@ -67,7 +74,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
         aria-label="Appearance photo preview"
         className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-225 overflow-y-auto rounded-md border border-zinc-200 bg-white p-4 text-zinc-950 shadow-2xl backdrop:bg-black/80 sm:w-[calc(100%-3rem)] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
       >
-        <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[10px] font-semibold tracking-[.07em] text-zinc-500">
+        <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[10px] font-semibold tracking-[0.07em] text-zinc-500 dark:text-zinc-400">
           <span>PHOTO PREVIEW</span>
           <button
             className="flex size-8 cursor-pointer items-center justify-center rounded border border-zinc-300 text-sm text-zinc-950 hover:bg-zinc-100 focus-visible:outline-2 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"

@@ -1,4 +1,4 @@
-import ErrorContent from "@/features/errors/components/error-content";
+import ErrorContent from "./_components/error-content";
 
 export default function NotFound() {
   return (

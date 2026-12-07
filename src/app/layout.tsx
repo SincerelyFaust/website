@@ -1,10 +1,15 @@
+import type { ReactNode } from "react";
+
 import type { Metadata } from "next";
 
 import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 
-import ThemeProvider from "@/components/theme/theme-provider";
+import ThemeProvider from "@/components/providers/theme-provider";
 
-import { SITE_DESCRIPTION, SITE_NAME, SOCIAL_IMAGE, getSiteUrl } from "@/lib/seo";
+import { site } from "@/config/site";
+
+import { siteMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
@@ -21,67 +26,19 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  metadataBase: getSiteUrl(),
-  title: {
-    default: SITE_NAME,
-    template: `%s | ${SITE_NAME}`,
-  },
-  description: SITE_DESCRIPTION,
-  keywords: [
-    "portfolio",
-    "marin heđeš",
-    "faust",
-    "personal website",
-    "sincerelyfaust",
-    "developer",
-    "frontend developer",
-    "mobile developer",
-    "software engineer",
-  ],
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: "/",
-    title: SITE_NAME,
-    siteName: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    locale: "en_US",
-    images: [SOCIAL_IMAGE],
-  },
-  twitter: {
-    card: "summary",
-    title: SITE_NAME,
-    description: SITE_DESCRIPTION,
-    images: [SOCIAL_IMAGE],
-  },
-  appleWebApp: {
-    capable: true,
-    title: SITE_NAME,
-    statusBarStyle: "default",
-  },
-  manifest: "/site.webmanifest",
-  icons: {
-    icon: [
-      { url: "/images/favicon/favicon.ico" },
-      { url: "/images/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-    ],
-    apple: [{ url: "/images/favicon/apple-touch-icon.png", sizes: "180x180" }],
-  },
-};
+export const metadata: Metadata = siteMetadata;
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+type RootLayoutProps = Readonly<{ children: ReactNode }>;
+
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={site.language} suppressHydrationWarning>
       <body
-        className={`${dmSans.variable} ${ibmPlexMono.variable} min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100`}
+        className={cn(
+          dmSans.variable,
+          ibmPlexMono.variable,
+          "min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100",
+        )}
       >
         <a
           href="#main"

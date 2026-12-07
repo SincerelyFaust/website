@@ -8,7 +8,12 @@ export default function ThemeToggle() {
   return (
     <button
       type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => {
+        const currentTheme =
+          resolvedTheme ??
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        setTheme(currentTheme === "dark" ? "light" : "dark");
+      }}
       aria-label="Toggle color theme"
       title="Toggle color theme"
       className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-transparent text-zinc-950 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"

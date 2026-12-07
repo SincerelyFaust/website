@@ -1,11 +1,11 @@
 allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
-  - '@cloudflare/build-output-utils@1.0.0-rc.9'
-  - '@cloudflare/config@1.0.0-rc.8'
-  - '@cloudflare/runtime-types@0.2.0'
-  - '@cloudflare/vite-plugin@2.0.0-rc.10'
-  - '@vinext/cloudflare@1.5.1'
+  - "@cloudflare/build-output-utils@1.0.0-rc.9"
+  - "@cloudflare/config@1.0.0-rc.8"
+  - "@cloudflare/runtime-types@0.2.0"
+  - "@cloudflare/vite-plugin@2.0.0-rc.10"
+  - "@vinext/cloudflare@1.5.1"
   - cf@1.0.0-rc.8
   - miniflare@5.20261203.0-beta
   - vinext@1.4.8

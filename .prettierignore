@@ -7,7 +7,6 @@ dist/
 .cloudflare/
 .vinext/
 .wrangler/
-coverage/
 next-env.d.ts
 *.tsbuildinfo
 .dev.vars*
