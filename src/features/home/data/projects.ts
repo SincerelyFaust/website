@@ -31,15 +31,19 @@ export const projects: readonly OpenSourceProject[] = [
       links: [
         {
           label: "Android (.apk)",
-          href: "https://github.com/SincerelyFaust/aftertone/releases/latest/download/Aftertone.apk",
+          href: "https://aftertone.marinhedes.com/download/android",
         },
         {
           label: "iOS (.ipa)",
-          href: "https://github.com/SincerelyFaust/aftertone/releases/latest/download/Aftertone.ipa",
+          href: "https://aftertone.marinhedes.com/download/ios",
         },
       ],
     },
-    links: [{ label: "GitHub", href: "https://github.com/SincerelyFaust/aftertone" }],
+    links: [
+      { label: "Website", href: "https://aftertone.marinhedes.com" },
+      { label: "All releases", href: "https://aftertone.marinhedes.com/download" },
+      { label: "GitHub", href: "https://aftertone.marinhedes.com/github" },
+    ],
   },
   {
     name: "react-fit-list",
