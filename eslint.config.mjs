@@ -34,6 +34,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".cloudflare/**",
     ".vinext/**",
+    ".wrangler/**",
     "dist/**",
   ]),
 ]);
