@@ -3,7 +3,7 @@ import Image from "next/image";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ActionAnchor } from "@/components/ui/action-link";
 
-import { githubProfile } from "@/config/routes";
+import { socialPaths } from "@/config/routes";
 import { profile } from "@/config/site";
 
 export default function Hero() {
@@ -33,7 +33,7 @@ export default function Hero() {
         </p>
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <ActionAnchor
-            href={githubProfile}
+            href={socialPaths.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Explore my GitHub profile"
@@ -49,9 +49,9 @@ export default function Hero() {
             src={profile.image.url}
             alt={profile.image.alt}
             fill
-            priority
-            fetchPriority="high"
             sizes="(max-width: 800px) 100vw, 420px"
+            loading="eager"
+            fetchPriority="high"
             className="object-cover object-center grayscale"
           />
         </div>

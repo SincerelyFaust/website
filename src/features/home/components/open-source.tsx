@@ -1,6 +1,6 @@
 import { ActionAnchor } from "@/components/ui/action-link";
 
-import { githubProfile } from "@/config/routes";
+import { socialPaths } from "@/config/routes";
 
 import HomeSection from "./home-section";
 import ProjectGallery from "./project-gallery";
@@ -19,7 +19,7 @@ export default function OpenSource() {
           Small, practical tools and applications I build and share with other developers.
         </p>
         <ActionAnchor
-          href={githubProfile}
+          href={socialPaths.github}
           className="mt-4"
           target="_blank"
           rel="noopener noreferrer"

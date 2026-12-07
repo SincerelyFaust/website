@@ -34,8 +34,8 @@ export const profile: Profile = {
   image: {
     url: "/images/profile/profile-picture.webp",
     alt: "Portrait of Marin Heđeš",
-    width: 2316,
-    height: 2514,
+    width: 1280,
+    height: 1389,
   },
   location: "Slavonski Brod, Croatia",
   timezone: "Europe/Zagreb",

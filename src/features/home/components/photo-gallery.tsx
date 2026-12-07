@@ -58,6 +58,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
               alt={photo.caption}
               fill
               sizes="(max-width: 600px) 33vw, 230px"
+              loading="lazy"
               className="object-cover grayscale group-hover:opacity-85"
             />
           </button>
@@ -93,6 +94,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
                 alt={activeImage.caption}
                 fill
                 sizes="(max-width: 900px) 90vw, 850px"
+                loading="eager"
                 className="object-contain"
               />
             </div>
