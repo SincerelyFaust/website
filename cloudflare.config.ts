@@ -12,13 +12,7 @@ export default defineConfig({
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
-      runWorkerFirst: [
-        "/*",
-        "!/_next/static/*",
-        "!/*/_next/static/*",
-        "!/images/*",
-        "!/site.webmanifest",
-      ],
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/images/*", "!/icons/*"],
     },
     env: {
       ASSETS: bindings.assets(),

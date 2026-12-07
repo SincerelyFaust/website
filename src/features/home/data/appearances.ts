@@ -20,16 +20,16 @@ export const appearances: readonly Appearance[] = [
     ],
     images: [
       {
-        src: "/images/appearances/gamechanger/x-to-earn-1.jpeg",
+        src: "/images/appearances/gamechanger/x-to-earn-1.webp",
         caption: "Speaker profile card on the Game Changer website.",
       },
       {
-        src: "/images/appearances/gamechanger/x-to-earn-2.jpeg",
+        src: "/images/appearances/gamechanger/x-to-earn-2.webp",
         caption:
           "On stage during the panel discussion (Web3 track: The Road to Mainstream Adoption).",
       },
       {
-        src: "/images/appearances/gamechanger/x-to-earn-3.jpeg",
+        src: "/images/appearances/gamechanger/x-to-earn-3.webp",
         caption: "Conference agenda showing the scheduled X-to-Earn Apps panel slot.",
       },
     ],

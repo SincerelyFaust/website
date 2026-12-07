@@ -1,11 +1,23 @@
 "use client";
 
-import type { ComponentProps } from "react";
+import type { ReactNode } from "react";
 
 import { ThemeProvider as NextThemesProvider } from "next-themes";
 
-type ThemeProviderProps = ComponentProps<typeof NextThemesProvider>;
+import { site } from "@/config/site";
 
-export default function ThemeProvider({ children, ...props }: ThemeProviderProps) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+type ThemeProviderProps = Readonly<{ children: ReactNode }>;
+
+export function ThemeProvider({ children }: ThemeProviderProps) {
+  return (
+    <NextThemesProvider
+      attribute="class"
+      storageKey={site.theme.storageKey}
+      defaultTheme={site.theme.defaultTheme}
+      enableSystem
+      disableTransitionOnChange
+    >
+      {children}
+    </NextThemesProvider>
+  );
 }

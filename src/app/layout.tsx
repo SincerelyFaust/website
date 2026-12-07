@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 
-import ThemeProvider from "@/components/providers/theme-provider";
+import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import { site } from "@/config/site";
 
@@ -40,19 +40,16 @@ export default function RootLayout({ children }: RootLayoutProps) {
           "min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100",
         )}
       >
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-950 focus:shadow-lg"
-        >
-          Skip to main content
-        </a>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
+        <ThemeProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-950 focus:shadow-lg"
+          >
+            Skip to content
+          </a>
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
         </ThemeProvider>
       </body>
     </html>

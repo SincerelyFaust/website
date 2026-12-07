@@ -7,13 +7,11 @@ import OpenSource from "./components/open-source";
 export default function Home() {
   return (
     <div className="min-h-svh">
-      <main id="main" tabIndex={-1}>
-        <Hero />
-        <About />
-        <OpenSource />
-        <Appearances />
-        <Contact />
-      </main>
+      <Hero />
+      <About />
+      <OpenSource />
+      <Appearances />
+      <Contact />
     </div>
   );
 }

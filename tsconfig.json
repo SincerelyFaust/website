@@ -14,15 +14,15 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
-    "types": ["vinext/types", "node", "vite/client"],
+    "types": ["vinext/types", "vite/client", "node"],
     "paths": {
       "@/*": ["./src/*"]
     },
-    "moduleDetection": "force",
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noUncheckedIndexedAccess": true,
+    "moduleDetection": "force",
     "noUncheckedSideEffectImports": true,
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.tsbuildinfo"
   },

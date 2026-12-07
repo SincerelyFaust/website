@@ -1,10 +1,10 @@
 import Image from "next/image";
 
-import ThemeToggle from "@/components/layout/theme-toggle";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ActionAnchor } from "@/components/ui/action-link";
 
 import { githubProfile } from "@/config/routes";
-import { profile, site } from "@/config/site";
+import { profile } from "@/config/site";
 
 export default function Hero() {
   return (
@@ -46,8 +46,8 @@ export default function Hero() {
       <figure className="m-0 w-full max-w-105 justify-self-start md:max-w-97.5 md:justify-self-end">
         <div className="relative aspect-square w-full overflow-hidden rounded-sm bg-zinc-200 md:aspect-[0.83] dark:bg-zinc-800">
           <Image
-            src={site.socialImage.url}
-            alt={site.socialImage.alt}
+            src={profile.image.url}
+            alt={profile.image.alt}
             fill
             priority
             fetchPriority="high"

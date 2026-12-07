@@ -2,20 +2,20 @@
 
 import { useTheme } from "next-themes";
 
-export default function ThemeToggle() {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
       type="button"
       onClick={() => {
-        const currentTheme =
-          resolvedTheme ??
-          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        setTheme(currentTheme === "dark" ? "light" : "dark");
+        const dark = resolvedTheme
+          ? resolvedTheme === "dark"
+          : document.documentElement.classList.contains("dark");
+        setTheme(dark ? "light" : "dark");
       }}
-      aria-label="Toggle color theme"
-      title="Toggle color theme"
+      aria-label="Toggle light and dark theme"
+      title="Toggle theme"
       className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-zinc-200 bg-transparent text-zinc-950 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
     >
       {/* CSS handles the icon and label so server and client markup always match. */}

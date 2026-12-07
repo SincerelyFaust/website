@@ -31,7 +31,7 @@ pnpm build
 pnpm deploy
 ```
 
-The production URL is configured in `src/config/site.ts`, redirects in `next.config.ts`, and the Worker and its custom domain in `cloudflare.config.ts`.
+The production URL is configured in `src/config/site.ts`, redirects in `next.config.ts`, and the Worker and its custom domain in `cloudflare.config.ts`. Icons are in `public/icons/` and images in `public/images/`.
 
 ## Project Structure
 

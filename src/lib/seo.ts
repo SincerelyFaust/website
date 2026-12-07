@@ -1,62 +1,60 @@
 import type { Metadata } from "next";
 
-import { site } from "@/config/site";
+import { profile, site } from "@/config/site";
+
+const origin = site.url ? new URL(site.url) : undefined;
+const socialImage = origin
+  ? { ...site.socialImage, url: new URL(site.socialImage.url, origin).href }
+  : undefined;
 
 export const siteMetadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: site.name,
-    template: `%s | ${site.name}`,
-  },
+  ...(origin ? { metadataBase: origin } : {}),
+  applicationName: site.name,
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
-  keywords: [
-    "portfolio",
-    "marin heđeš",
-    "faust",
-    "personal website",
-    "sincerelyfaust",
-    "developer",
-    "frontend developer",
-    "mobile developer",
-    "software engineer",
-  ],
-  alternates: {
-    canonical: "/",
-  },
+  ...(origin ? { alternates: { canonical: "/" } } : {}),
   openGraph: {
     type: "website",
-    url: "/",
-    title: site.name,
-    siteName: site.name,
-    description: site.description,
     locale: site.locale,
-    images: [site.socialImage],
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    ...(origin ? { url: origin.href } : {}),
+    ...(socialImage ? { images: [socialImage] } : {}),
   },
   twitter: {
-    card: "summary",
-    title: site.name,
+    card: "summary_large_image",
+    title: site.title,
     description: site.description,
-    images: [site.socialImage],
+    ...(socialImage ? { images: [{ url: socialImage.url, alt: socialImage.alt }] } : {}),
   },
-  appleWebApp: {
-    capable: true,
-    title: site.name,
-    statusBarStyle: "default",
-  },
-  manifest: "/site.webmanifest",
+  manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/images/favicon/favicon.ico" },
-      { url: "/images/favicon/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/images/favicon/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/icons/favicon.ico", sizes: "16x16 32x32 48x48" },
+      ...(site.vectorIcon ? [{ url: site.vectorIcon, type: "image/svg+xml" }] : []),
     ],
-    apple: [{ url: "/images/favicon/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: site.appleWebApp,
+    title: site.shortName,
+    statusBarStyle: "default",
   },
 };
 
-type PersonStructuredData = Readonly<{
-  "@context": "https://schema.org";
+type WebSite = Readonly<{
+  "@type": "WebSite";
+  "@id": string;
+  name: string;
+  url: string;
+  inLanguage: string;
+  description: string;
+}>;
+
+type Person = Readonly<{
   "@type": "Person";
+  "@id": string;
   name: string;
   url: string;
   image: string;
@@ -65,18 +63,38 @@ type PersonStructuredData = Readonly<{
   sameAs: readonly string[];
 }>;
 
-export const personStructuredData: PersonStructuredData = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  url: new URL("/", site.url).href,
-  image: new URL(site.socialImage.url, site.url).href,
-  jobTitle: site.role,
-  description: site.description,
-  sameAs: [
-    "https://github.com/sincerelyfaust",
-    "https://linkedin.com/in/marinhedes",
-    "https://twitter.com/sincerelyfaust",
-    "https://instagram.com/marinhedes",
-  ],
-};
+type HomeStructuredData = Readonly<{
+  "@context": "https://schema.org";
+  "@graph": readonly [WebSite, Person];
+}>;
+
+export const homeStructuredData: HomeStructuredData | undefined = origin
+  ? {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": `${origin.href}#website`,
+          name: site.name,
+          url: origin.href,
+          inLanguage: site.language,
+          description: site.description,
+        },
+        {
+          "@type": "Person",
+          "@id": `${origin.href}#person`,
+          name: site.name,
+          url: origin.href,
+          image: new URL(profile.image.url, origin).href,
+          jobTitle: site.role,
+          description: site.description,
+          sameAs: [
+            "https://github.com/sincerelyfaust",
+            "https://linkedin.com/in/marinhedes",
+            "https://twitter.com/sincerelyfaust",
+            "https://instagram.com/marinhedes",
+          ],
+        },
+      ],
+    }
+  : undefined;

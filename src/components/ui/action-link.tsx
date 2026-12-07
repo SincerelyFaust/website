@@ -14,6 +14,6 @@ export function ActionAnchor({ className, ...props }: ActionAnchorProps) {
   return <a {...props} className={cn(actionClassName, className)} />;
 }
 
-export default function ActionLink({ className, ...props }: ActionLinkProps) {
+export function ActionLink({ className, ...props }: ActionLinkProps) {
   return <Link {...props} className={cn(actionClassName, className)} />;
 }
