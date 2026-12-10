@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ActionAnchor } from "@/components/ui/action-link";
 
@@ -9,13 +7,13 @@ import { profile } from "@/config/site";
 export default function Hero() {
   return (
     <section
-      className="relative mx-auto grid w-[calc(100%-2.5rem)] max-w-280 grid-cols-1 items-center gap-12 pt-28 pb-20 sm:w-[calc(100%-4rem)] md:grid-cols-[minmax(0,1.45fr)_minmax(0,.9fr)] md:gap-[clamp(2.5rem,8vw,7.25rem)] md:pt-36 md:pb-28 lg:w-[calc(100%-6rem)]"
+      className="relative mx-auto w-[calc(100%-2.5rem)] max-w-280 pt-28 pb-20 sm:w-[calc(100%-4rem)] md:pt-36 md:pb-28 lg:w-[calc(100%-6rem)]"
       aria-labelledby="hero-title"
     >
       <div className="absolute top-7 right-0 md:top-10">
         <ThemeToggle />
       </div>
-      <div>
+      <div className="max-w-200">
         <p className="mb-7 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-zinc-600 dark:text-zinc-400">
           <span className="h-px w-5 bg-zinc-950 dark:bg-zinc-100" /> FRONT-END & MOBILE DEVELOPER
         </p>
@@ -43,19 +41,6 @@ export default function Hero() {
           <ActionAnchor href={`mailto:${profile.email}`}>Email</ActionAnchor>
         </div>
       </div>
-      <figure className="m-0 w-full max-w-105 justify-self-start md:max-w-97.5 md:justify-self-end">
-        <div className="relative aspect-square w-full overflow-hidden rounded-sm bg-zinc-200 md:aspect-[0.83] dark:bg-zinc-800">
-          <Image
-            src={profile.image.url}
-            alt={profile.image.alt}
-            fill
-            sizes="(max-width: 800px) 100vw, 420px"
-            loading="eager"
-            fetchPriority="high"
-            className="object-cover object-center grayscale"
-          />
-        </div>
-      </figure>
     </section>
   );
 }

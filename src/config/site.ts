@@ -23,7 +23,6 @@ export const site = {
 } as const;
 
 type Profile = Readonly<{
-  image: Readonly<{ url: string; alt: string; width: number; height: number }>;
   location: string;
   timezone: string;
   email: string;
@@ -31,12 +30,6 @@ type Profile = Readonly<{
 }>;
 
 export const profile: Profile = {
-  image: {
-    url: "/images/profile/profile-picture.webp",
-    alt: "Portrait of Marin Heđeš",
-    width: 1280,
-    height: 1389,
-  },
   location: "Slavonski Brod, Croatia",
   timezone: "Europe/Zagreb",
   email: "hedesmarin@gmail.com",

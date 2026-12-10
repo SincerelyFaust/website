@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { profile, site } from "@/config/site";
+import { site } from "@/config/site";
 
 const origin = site.url ? new URL(site.url) : undefined;
 const socialImage = origin
@@ -57,7 +57,6 @@ type Person = Readonly<{
   "@id": string;
   name: string;
   url: string;
-  image: string;
   jobTitle: string;
   description: string;
   sameAs: readonly string[];
@@ -85,7 +84,6 @@ export const homeStructuredData: HomeStructuredData | undefined = origin
           "@id": `${origin.href}#person`,
           name: site.name,
           url: origin.href,
-          image: new URL(profile.image.url, origin).href,
           jobTitle: site.role,
           description: site.description,
           sameAs: [
