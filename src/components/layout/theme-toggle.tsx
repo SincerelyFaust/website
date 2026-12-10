@@ -53,18 +53,27 @@ export function ThemeToggle() {
   const selected = hydrated && (theme === "light" || theme === "dark") ? theme : "system";
 
   return (
-    <fieldset className="flex min-w-0 items-center gap-3">
+    <fieldset className="group relative w-11.5 min-w-0 overflow-hidden rounded-md border border-zinc-200 p-0.5 transition-[width] duration-240 ease-[cubic-bezier(0.2,0.75,0.25,1)] hover:w-56 has-focus-visible:w-56 motion-reduce:transition-none dark:border-zinc-800 pointer-coarse:focus-within:w-56">
       <legend className="sr-only">Theme</legend>
-      <span
+      <label
+        htmlFor={`${name}-${selected}`}
         aria-hidden="true"
-        className="hidden font-mono text-[10px] font-semibold tracking-[0.095em] text-zinc-600 sm:block dark:text-zinc-400"
+        onClick={(event) => event.currentTarget.control?.focus()}
+        className="absolute inset-0.5 z-10 flex cursor-pointer items-center justify-center rounded-sm bg-zinc-950 text-white transition-opacity duration-120 group-hover:pointer-events-none group-hover:opacity-0 group-has-focus-visible:pointer-events-none group-has-focus-visible:opacity-0 motion-reduce:transition-none dark:bg-zinc-100 dark:text-zinc-950 pointer-coarse:group-focus-within:pointer-events-none pointer-coarse:group-focus-within:opacity-0"
       >
-        THEME
-      </span>
-      <div className="grid grid-cols-3 gap-0.5 rounded-md border border-zinc-200 p-0.5 dark:border-zinc-800">
+        <ThemeIcon theme={selected} />
+      </label>
+      <div
+        className="pointer-events-none grid w-54.5 grid-cols-3 gap-0.5 opacity-0 transition-opacity duration-140 group-hover:pointer-events-auto group-hover:opacity-100 group-has-focus-visible:pointer-events-auto group-has-focus-visible:opacity-100 motion-reduce:transition-none pointer-coarse:group-focus-within:pointer-events-auto pointer-coarse:group-focus-within:opacity-100"
+        onPointerDown={(event) => {
+          // Keep the group open until the native radio click changes the selection on touch.
+          if (event.pointerType === "touch") event.preventDefault();
+        }}
+      >
         {options.map((option) => (
           <label key={option.value} className="relative cursor-pointer">
             <input
+              id={`${name}-${option.value}`}
               type="radio"
               name={name}
               value={option.value}
@@ -72,7 +81,7 @@ export function ThemeToggle() {
               onChange={() => setTheme(option.value)}
               className="peer sr-only"
             />
-            <span className="flex min-h-10 items-center justify-center gap-1.5 rounded-sm px-2.5 font-mono text-[10px] font-medium text-zinc-600 transition-colors peer-checked:bg-zinc-950 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-current hover:bg-zinc-100 peer-checked:hover:bg-zinc-800 motion-reduce:transition-none dark:text-zinc-400 dark:peer-checked:bg-zinc-100 dark:peer-checked:text-zinc-950 dark:hover:bg-zinc-800 dark:peer-checked:hover:bg-zinc-200">
+            <span className="flex min-h-10 items-center justify-center gap-1.5 rounded-sm px-2 font-mono text-[10px] font-medium text-zinc-600 transition-colors peer-checked:bg-zinc-950 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-current hover:bg-zinc-100 peer-checked:hover:bg-zinc-800 motion-reduce:transition-none dark:text-zinc-400 dark:peer-checked:bg-zinc-100 dark:peer-checked:text-zinc-950 dark:hover:bg-zinc-800 dark:peer-checked:hover:bg-zinc-200">
               <ThemeIcon theme={option.value} />
               {option.label}
             </span>
