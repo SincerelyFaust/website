@@ -55,7 +55,8 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const hydrated = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const name = useId();
-  const selected: ThemePreference = hydrated && (theme === "light" || theme === "dark") ? theme : "system";
+  const selected: ThemePreference =
+    hydrated && (theme === "light" || theme === "dark") ? theme : "system";
 
   return (
     <fieldset className="group relative w-11.5 min-w-0 overflow-hidden rounded-md border border-zinc-200 p-0.5 transition-[width] duration-240 ease-[cubic-bezier(0.2,0.75,0.25,1)] hover:w-56 has-focus-visible:w-56 motion-reduce:transition-none dark:border-zinc-800 pointer-coarse:focus-within:w-56">
