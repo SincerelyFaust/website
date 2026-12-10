@@ -3,7 +3,7 @@ export const socialPaths = {
   linkedin: "/linkedin",
   twitter: "/twitter",
   instagram: "/instagram",
-} as const;
+} as const satisfies Readonly<Record<string, `/${string}`>>;
 
 type SocialRoute = Readonly<{
   label: string;

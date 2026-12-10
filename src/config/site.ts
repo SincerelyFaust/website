@@ -1,3 +1,29 @@
+export type ThemePreference = "light" | "dark" | "system";
+
+type SiteConfig = Readonly<{
+  name: string;
+  shortName: string;
+  title: string;
+  url: `https://${string}`;
+  description: string;
+  language: string;
+  locale: string;
+  themeColor: string;
+  backgroundColor: string;
+  appleWebApp: boolean;
+  manifestName: string;
+  manifestDisplay: "browser" | "standalone" | "minimal-ui" | "fullscreen";
+  vectorIcon: `/${string}` | null;
+  theme: Readonly<{ defaultTheme: ThemePreference; storageKey: string }>;
+  socialImage: Readonly<{
+    url: `/${string}`;
+    width: number;
+    height: number;
+    alt: string;
+  }>;
+  role: string;
+}>;
+
 export const site = {
   name: "Marin Heđeš",
   shortName: "Marin Heđeš",
@@ -20,7 +46,7 @@ export const site = {
     alt: "Marin Heđeš — Front-End & Mobile Developer",
   },
   role: "Front-End & Mobile Developer",
-} as const;
+} as const satisfies SiteConfig;
 
 type Profile = Readonly<{
   location: string;

@@ -4,20 +4,25 @@ import { useId, useSyncExternalStore } from "react";
 
 import { useTheme } from "next-themes";
 
-const options = [
+import type { ThemePreference } from "@/config/site";
+
+type ThemeOption = Readonly<{
+  value: ThemePreference;
+  label: string;
+}>;
+
+const options: readonly ThemeOption[] = [
   { value: "light", label: "Light" },
   { value: "dark", label: "Dark" },
   { value: "system", label: "System" },
-] as const;
-
-type Theme = (typeof options)[number]["value"];
+];
 
 // Read the saved preference only after hydration to keep the initial markup consistent.
 const subscribe = () => () => undefined;
 const getSnapshot = () => true;
 const getServerSnapshot = () => false;
 
-function ThemeIcon({ theme }: { theme: Theme }) {
+function ThemeIcon({ theme }: { theme: ThemePreference }) {
   return (
     <svg
       className="size-3.5 shrink-0"
@@ -50,7 +55,7 @@ export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
   const hydrated = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const name = useId();
-  const selected = hydrated && (theme === "light" || theme === "dark") ? theme : "system";
+  const selected: ThemePreference = hydrated && (theme === "light" || theme === "dark") ? theme : "system";
 
   return (
     <fieldset className="group relative w-11.5 min-w-0 overflow-hidden rounded-md border border-zinc-200 p-0.5 transition-[width] duration-240 ease-[cubic-bezier(0.2,0.75,0.25,1)] hover:w-56 has-focus-visible:w-56 motion-reduce:transition-none dark:border-zinc-800 pointer-coarse:focus-within:w-56">
