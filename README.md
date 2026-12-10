@@ -24,6 +24,8 @@ pnpm dev
 
 Open [localhost:3001](http://localhost:3001).
 
+`pnpm dev` runs vinext on Node.js for everyday development, without the local Cloudflare Worker runtime. Use `pnpm dev:cloudflare` instead when testing Worker-specific behavior or Cloudflare image optimization. Both commands use port 3001; stop one before starting the other. Production builds, previews and deployments still use `vite.config.ts`.
+
 ## Build and Deploy
 
 ```bash
@@ -48,7 +50,8 @@ src/
 
 | Command                | Description                  |
 | ---------------------- | ---------------------------- |
-| `pnpm dev`             | Start development server     |
+| `pnpm dev`             | Start Node.js dev server     |
+| `pnpm dev:cloudflare`  | Start Cloudflare dev server  |
 | `pnpm build`           | Build for production         |
 | `pnpm start`           | Preview production build     |
 | `pnpm deploy`          | Deploy to Cloudflare Workers |

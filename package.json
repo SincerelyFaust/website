@@ -5,7 +5,8 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "dev": "vite dev --port 3001",
+    "dev": "vite dev --config vite.local.config.ts --port 3001",
+    "dev:cloudflare": "vite dev --port 3001",
     "build": "vite build",
     "start": "vite preview",
     "deploy": "vinext-cloudflare deploy",

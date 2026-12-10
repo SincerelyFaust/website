@@ -8,6 +8,7 @@ const config: KnipConfig = {
     "cloudflare.config.ts",
     "next.config.ts",
     "vite.config.ts",
+    "vite.local.config.ts",
   ],
   project: ["src/**/*.{ts,tsx}", "*.{ts,mts,mjs}"],
   // These module specifiers are implemented by vinext.
