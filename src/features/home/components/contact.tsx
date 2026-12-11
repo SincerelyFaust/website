@@ -47,7 +47,7 @@ export default function Contact() {
             return (
               <Fragment key={social.href}>
                 {index > 0 && (
-                  <span aria-hidden="true" className="select-none text-xs text-muted-foreground">
+                  <span aria-hidden="true" className="text-xs text-muted-foreground select-none">
                     |
                   </span>
                 )}
@@ -55,7 +55,7 @@ export default function Contact() {
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-md py-2 text-xs text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
                 >
                   <SocialIcon className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
                   {social.label}

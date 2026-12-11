@@ -1,10 +1,17 @@
 "use client";
 
-import { type MouseEvent, useRef, useState } from "react";
+import { useMemo, useState } from "react";
+
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
+import { XIcon } from "@phosphor-icons/react/dist/csr/X";
+import Lightbox from "yet-another-react-lightbox-lite";
 
 import { AppImage } from "@/components/ui/app-image";
 
 import type { GalleryImage } from "../types";
+
+import "yet-another-react-lightbox-lite/styles.css";
 
 type PhotoGalleryProps = Readonly<{
   conference: string;
@@ -12,98 +19,108 @@ type PhotoGalleryProps = Readonly<{
 }>;
 
 export default function PhotoGallery({ conference, images }: PhotoGalleryProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [activeImage, setActiveImage] = useState<GalleryImage | null>(null);
+  const [activeIndex, setActiveIndex] = useState<number>();
+  const slides = useMemo(
+    () => images.map((photo) => ({ src: photo.src, alt: photo.caption })),
+    [images],
+  );
+  const activeImage = activeIndex === undefined ? undefined : images[activeIndex];
 
-  function openImage(image: GalleryImage): void {
-    setActiveImage(image);
-    dialogRef.current?.showModal();
-  }
-
-  function closeImage(): void {
-    dialogRef.current?.close();
-  }
-
-  function handleBackdropClick(event: MouseEvent<HTMLDialogElement>): void {
-    const dialog = event.currentTarget;
-    const rect = dialog.getBoundingClientRect();
-    if (
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    ) {
-      closeImage();
-    }
-  }
+  if (images.length === 0) return null;
 
   return (
     <>
-      <div
-        className="grid grid-cols-3 gap-1.5 sm:gap-2"
-        role="group"
-        aria-label={`${conference} images`}
-      >
-        {images.map((photo, index) => (
-          <button
-            className="group relative aspect-[0.7] cursor-pointer overflow-hidden rounded-sm bg-surface-inset focus-visible:outline-2 focus-visible:outline-offset-2"
-            key={photo.src}
-            type="button"
-            aria-haspopup="dialog"
-            aria-label={`View image ${index + 1}: ${photo.caption}`}
-            onClick={() => openImage(photo)}
-          >
-            <AppImage
-              src={photo.src}
-              alt={photo.caption}
-              fill
-              sizes="(max-width: 600px) 33vw, 230px"
-              loading="lazy"
-              className="object-contain grayscale group-hover:opacity-85"
-            />
-          </button>
-        ))}
-      </div>
-      <p className="mt-3 text-[10px] text-muted-foreground">Select an image to view it larger.</p>
-
-      <dialog
-        ref={dialogRef}
-        onClose={() => setActiveImage(null)}
-        onClick={handleBackdropClick}
-        aria-label="Appearance image preview"
-        className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-225 overflow-y-auto rounded-md border border-surface-border bg-card p-4 text-card-foreground shadow-2xl backdrop:bg-black/80 sm:w-[calc(100%-3rem)]"
-      >
-        <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[10px] font-semibold tracking-[0.07em] text-muted-foreground">
-          <span>IMAGE PREVIEW</span>
-          <button
-            className="flex size-8 cursor-pointer items-center justify-center rounded border border-input text-sm text-foreground hover:bg-muted focus-visible:outline-2"
-            type="button"
-            onClick={closeImage}
-            aria-label="Close image preview"
-          >
-            ✕
-          </button>
-        </div>
-        {activeImage && (
-          <>
-            <div className="relative h-[min(64svh,630px)] w-full bg-surface-inset">
+      <div role="group" aria-label={`${conference} images`} className="mt-2">
+        <p className="mb-3 font-mono text-[10px] tracking-wider text-muted-foreground">
+          PHOTO GALLERY
+        </p>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3">
+          {images.map((photo, index) => (
+            <button
+              key={photo.src}
+              type="button"
+              aria-haspopup="dialog"
+              aria-label={`View image ${index + 1} of ${images.length}: ${photo.caption}`}
+              className="group relative aspect-square min-w-0 cursor-zoom-in overflow-hidden rounded-md border border-surface-border bg-surface-inset transition-colors hover:border-ring"
+              onClick={() => setActiveIndex(index)}
+            >
               <AppImage
-                src={activeImage.src}
-                alt={activeImage.caption}
+                src={photo.src}
+                alt={photo.caption}
                 fill
-                sizes="(max-width: 900px) 90vw, 850px"
-                loading="eager"
-                className="object-contain"
+                sizes="(max-width: 767px) 28vw, 200px"
+                loading="lazy"
+                className="object-cover object-[center_40%] grayscale transition-[filter] duration-200 group-hover:grayscale-0 group-focus-visible:grayscale-0"
               />
-            </div>
-            <div className="pt-4">
-              <p className="text-[11px] leading-normal text-muted-foreground">
-                {activeImage.caption}
-              </p>
-            </div>
-          </>
-        )}
-      </dialog>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <Lightbox
+        slides={slides}
+        index={activeIndex}
+        setIndex={setActiveIndex}
+        labels={{
+          Lightbox: `${conference} photo preview`,
+          Previous: "Previous image",
+          Next: "Next image",
+          Close: "Close image preview",
+        }}
+        toolbar={{ fixed: true }}
+        carousel={{ transition: "fade", preload: 1 }}
+        zoom={{ maxZoom: 4 }}
+        slots={{
+          portal: {
+            style: {
+              "--yarll__backdrop_color": "rgb(0 0 0 / 0.9)",
+              "--yarll__button_filter": "none",
+              "--yarll__button_padding": "10px",
+              "--yarll__navigation_button_padding": "10px",
+              "--yarll__navigation_button_offset":
+                "max(8px, env(safe-area-inset-left), env(safe-area-inset-right))",
+              "--yarll__button_focus_outline": "2px solid white",
+              "--yarll__button_focus_box_shadow": "none",
+              "--yarll__fade_duration": "180ms",
+              "--yarll__toolbar_margin": "8px",
+            },
+          },
+          toolbar: {
+            style: {
+              marginBlockStart: "max(8px, env(safe-area-inset-top))",
+              marginInlineEnd: "max(8px, env(safe-area-inset-right))",
+            },
+          },
+          carousel: {
+            style: {
+              minHeight: 0,
+              marginInline:
+                "max(56px, calc(env(safe-area-inset-left) + 48px), calc(env(safe-area-inset-right) + 48px))",
+              overflow: "hidden",
+              marginBlockEnd: "calc(5.5rem + env(safe-area-inset-bottom))",
+            },
+          },
+          button: { className: "rounded-full" },
+          image: {
+            onContextMenu: (event) => event.preventDefault(),
+            onCopy: (event) => event.preventDefault(),
+          },
+        }}
+        render={{
+          iconPrev: () => <CaretLeftIcon className="size-6" aria-hidden="true" />,
+          iconNext: () => <CaretRightIcon className="size-6" aria-hidden="true" />,
+          iconClose: () => <XIcon className="size-6" aria-hidden="true" />,
+          controls: () => (
+            <p
+              className="pointer-events-none absolute inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-1 mx-auto max-w-160 text-center text-xs leading-relaxed text-white/80 sm:text-sm"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              {activeImage?.caption}
+            </p>
+          ),
+        }}
+      />
     </>
   );
 }
