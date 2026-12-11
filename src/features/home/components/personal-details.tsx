@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
+
+import { useInterval, useMount } from "@siberiacancode/reactuse";
 
 import { profile } from "@/config/site";
 
@@ -15,16 +17,12 @@ export default function PersonalDetails() {
   const [now, setNow] = useState<Date | null>(null);
   const age = now ? getAge(now) : null;
 
-  useEffect(() => {
-    const updateTime = () => setNow(new Date());
-    const initialTimer = window.setTimeout(updateTime, 0);
-    const interval = window.setInterval(updateTime, 30_000);
+  function updateTime(): void {
+    setNow(new Date());
+  }
 
-    return () => {
-      window.clearTimeout(initialTimer);
-      window.clearInterval(interval);
-    };
-  }, []);
+  useMount(updateTime);
+  useInterval(updateTime, 30_000);
 
   const details: readonly PersonalDetail[] = [
     { label: "Location", value: profile.location },
