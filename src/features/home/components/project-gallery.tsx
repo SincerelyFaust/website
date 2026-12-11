@@ -18,9 +18,8 @@ export default function ProjectGallery() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: false,
-    duration: 25,
-    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
-    watchDrag: (_api, event) => !(event.target instanceof Element && event.target.closest("code")),
+    duration: 0,
+    watchDrag: false,
   });
 
   const subscribe = useCallback(
@@ -133,7 +132,7 @@ export default function ProjectGallery() {
           className={navigationClassName}
           aria-label="Previous project"
           disabled={!emblaApi || activeIndex === 0}
-          onClick={() => emblaApi?.scrollPrev()}
+          onClick={() => emblaApi?.scrollPrev(true)}
         >
           <CaretLeftIcon className="size-4" aria-hidden="true" />
         </button>
@@ -149,7 +148,7 @@ export default function ProjectGallery() {
           className={navigationClassName}
           aria-label="Next project"
           disabled={!emblaApi || activeIndex === projects.length - 1}
-          onClick={() => emblaApi?.scrollNext()}
+          onClick={() => emblaApi?.scrollNext(true)}
         >
           <CaretRightIcon className="size-4" aria-hidden="true" />
         </button>
