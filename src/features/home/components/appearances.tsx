@@ -11,7 +11,7 @@ export default function Appearances() {
       headingId="appearances-title"
       layout="split"
       intro={
-        <SectionIntro number="03" label="APPEARANCES" headingId="appearances-title">
+        <SectionIntro number="04" label="APPEARANCES" headingId="appearances-title">
           Sharing ideas
           <br />
           beyond the screen.

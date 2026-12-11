@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 
 import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
 
+import { QueryProvider } from "@/components/providers/query-provider";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import { site } from "@/config/site";
@@ -42,7 +43,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
             Skip to content
           </a>
           <main id="main-content" tabIndex={-1}>
-            {children}
+            <QueryProvider>{children}</QueryProvider>
           </main>
         </ThemeProvider>
       </body>

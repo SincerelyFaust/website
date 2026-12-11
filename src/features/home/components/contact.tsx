@@ -31,7 +31,7 @@ export default function Contact() {
       className="pb-12 md:pb-16"
     >
       <SectionIntro
-        number="04"
+        number="05"
         label="CONTACT"
         headingId="contact-title"
         size="large"
