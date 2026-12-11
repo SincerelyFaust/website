@@ -8,19 +8,19 @@ import { TwitterLogoIcon } from "@phosphor-icons/react/dist/ssr/TwitterLogo";
 
 import { ActionAnchor } from "@/components/ui/action-link";
 
-import { socialPaths, socialRoutes } from "@/config/routes";
+import { profilePaths, profileRoutes } from "@/config/routes";
 import { profile } from "@/config/site";
 
 import HomeSection from "./home-section";
 import SectionIntro from "./section-intro";
 import SectionRule from "./section-rule";
 
-const socialIcons = {
-  [socialPaths.github]: GithubLogoIcon,
-  [socialPaths.linkedin]: LinkedinLogoIcon,
-  [socialPaths.twitter]: TwitterLogoIcon,
-  [socialPaths.instagram]: InstagramLogoIcon,
-} satisfies Record<(typeof socialPaths)[keyof typeof socialPaths], Icon>;
+const profileIcons = {
+  [profilePaths.github]: GithubLogoIcon,
+  [profilePaths.linkedin]: LinkedinLogoIcon,
+  [profilePaths.twitter]: TwitterLogoIcon,
+  [profilePaths.instagram]: InstagramLogoIcon,
+} satisfies Record<(typeof profileRoutes)[number]["href"], Icon>;
 
 export default function Contact() {
   return (
@@ -45,24 +45,27 @@ export default function Contact() {
         Have something in mind?
       </SectionIntro>
       <div className="mx-auto w-full max-w-120 text-center">
-        <nav aria-label="Social links" className="flex items-center justify-between gap-1 sm:gap-3">
-          {socialRoutes.map((social, index) => {
-            const SocialIcon = socialIcons[social.href];
+        <nav
+          aria-label="Profile links"
+          className="flex items-center justify-between gap-1 sm:gap-3"
+        >
+          {profileRoutes.map((profileRoute, index) => {
+            const ProfileIcon = profileIcons[profileRoute.href];
 
             return (
-              <Fragment key={social.href}>
+              <Fragment key={profileRoute.href}>
                 {index > 0 && <SectionRule orientation="vertical" />}
                 <a
-                  href={social.href}
+                  href={profileRoute.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md py-2 text-[11px] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground min-[360px]:text-xs sm:gap-2 sm:text-sm"
                 >
-                  <SocialIcon
+                  <ProfileIcon
                     className="size-3 shrink-0 min-[360px]:size-3.5 sm:size-4"
                     aria-hidden="true"
                   />
-                  {social.label}
+                  {profileRoute.label}
                 </a>
               </Fragment>
             );

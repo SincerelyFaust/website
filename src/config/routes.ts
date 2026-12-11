@@ -1,18 +1,19 @@
-export const socialPaths = {
+export const profilePaths = {
   github: "/github",
   linkedin: "/linkedin",
   twitter: "/twitter",
   instagram: "/instagram",
+  npm: "/npm",
 } as const satisfies Readonly<Record<string, `/${string}`>>;
 
-type SocialRoute = Readonly<{
+type ProfileRoute = Readonly<{
   label: string;
-  href: (typeof socialPaths)[keyof typeof socialPaths];
+  href: (typeof profilePaths)[keyof typeof profilePaths];
 }>;
 
-export const socialRoutes: readonly SocialRoute[] = [
-  { label: "GitHub", href: socialPaths.github },
-  { label: "LinkedIn", href: socialPaths.linkedin },
-  { label: "Twitter", href: socialPaths.twitter },
-  { label: "Instagram", href: socialPaths.instagram },
-];
+export const profileRoutes = [
+  { label: "GitHub", href: profilePaths.github },
+  { label: "LinkedIn", href: profilePaths.linkedin },
+  { label: "Twitter", href: profilePaths.twitter },
+  { label: "Instagram", href: profilePaths.instagram },
+] as const satisfies readonly ProfileRoute[];

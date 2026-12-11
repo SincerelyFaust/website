@@ -1,7 +1,7 @@
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { ActionAnchor } from "@/components/ui/action-link";
 
-import { socialPaths } from "@/config/routes";
+import { profilePaths } from "@/config/routes";
 import { profile } from "@/config/site";
 
 import HomeSection from "./home-section";
@@ -27,7 +27,7 @@ export default function Hero() {
         actions={
           <>
             <ActionAnchor
-              href={socialPaths.github}
+              href={profilePaths.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Explore my GitHub profile"
