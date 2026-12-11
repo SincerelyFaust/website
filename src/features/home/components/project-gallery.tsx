@@ -2,6 +2,8 @@
 
 import { useCallback, useRef, useSyncExternalStore } from "react";
 
+import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
+import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
 import useEmblaCarousel from "embla-carousel-react";
 
 import { ActionAnchor } from "@/components/ui/action-link";
@@ -173,19 +175,7 @@ export default function ProjectGallery() {
           disabled={!emblaApi || activeIndex === 0}
           onClick={() => emblaApi?.scrollPrev(true)}
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
+          <CaretLeftIcon className="size-4" aria-hidden="true" />
         </button>
         <span
           className="min-w-12 text-center font-mono text-xs text-muted-foreground tabular-nums"
@@ -201,19 +191,7 @@ export default function ProjectGallery() {
           disabled={!emblaApi || activeIndex === projects.length - 1}
           onClick={() => emblaApi?.scrollNext(true)}
         >
-          <svg
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
+          <CaretRightIcon className="size-4" aria-hidden="true" />
         </button>
       </div>
     </div>
