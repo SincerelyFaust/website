@@ -27,9 +27,9 @@ export default function About() {
         checks—so teams can move quickly without breaking things.
       </p>
       <p className="mb-5 text-sm leading-[1.95] text-muted-foreground">
-        When I’m building, I care about performance, state management, realtime behavior, and
-        clean UX. I like owning features end-to-end, from implementation to release, and I’m
-        happiest when the product and the workflow both feel smooth.
+        When I’m building, I care about performance, state management, realtime behavior, and clean
+        UX. I like owning features end-to-end, from implementation to release, and I’m happiest when
+        the product and the workflow both feel smooth.
       </p>
       <PersonalDetails />
     </HomeSection>
