@@ -1,6 +1,7 @@
 import PageContainer from "@/components/layout/page-container";
 
 import About from "./components/about";
+import Activity from "./components/activity";
 import Appearances from "./components/appearances";
 import Contact from "./components/contact";
 import Hero from "./components/hero";
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
       <About />
       <OpenSource />
+      <Activity />
       <Appearances />
       <Contact />
     </PageContainer>

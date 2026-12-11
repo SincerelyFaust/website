@@ -24,19 +24,23 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@date-fns/tz": "^1.5.0",
+    "@octokit/rest": "^22.0.1",
     "@phosphor-icons/react": "^2.1.10",
     "@siberiacancode/reactuse": "1.0.23",
+    "@tanstack/react-query": "^5.108.7",
     "@vinext/cloudflare": "^1.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.4.0",
+    "ky": "^2.3.0",
     "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-server-dom-webpack": "^19.3.1",
     "tailwind-merge": "^3.7.3",
     "vinext": "^1.4.8",
-    "yet-another-react-lightbox-lite": "2.1.2"
+    "yet-another-react-lightbox-lite": "2.1.2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.2",
