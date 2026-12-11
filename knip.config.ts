@@ -13,7 +13,8 @@ const config: KnipConfig = {
   project: ["src/**/*.{ts,tsx}", "*.{ts,mts,mjs}"],
   // These module specifiers are implemented by vinext.
   ignoreUnresolved: ["next", "next/image", "next/link", "next/font/google"],
-  ignoreDependencies: ["next"],
+  // shadcn supplies the Tailwind CSS preset; next is a virtual module namespace.
+  ignoreDependencies: ["shadcn", "next"],
 };
 
 export default config;

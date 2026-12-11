@@ -23,23 +23,23 @@ export default function PersonalDetails() {
 
   return (
     <dl
-      className="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-zinc-200 pt-7 sm:gap-x-8 dark:border-zinc-800"
+      className="mt-10 grid grid-cols-2 gap-x-5 gap-y-7 border-t border-border pt-7 sm:gap-x-8"
       aria-label="Personal details"
     >
       <div className="flex min-w-0 flex-col items-start gap-2">
-        <dt className="text-[11px] text-zinc-500 dark:text-zinc-400">Location</dt>
+        <dt className="text-[11px] text-muted-foreground">Location</dt>
         <dd className="text-xs leading-normal font-semibold">{profile.location}</dd>
       </div>
       <div className="flex min-w-0 flex-col items-start gap-2">
-        <dt className="text-[11px] text-zinc-500 dark:text-zinc-400">Age</dt>
+        <dt className="text-[11px] text-muted-foreground">Age</dt>
         <dd className="text-xs leading-normal font-semibold">{age ?? "—"}</dd>
       </div>
       <div className="flex min-w-0 flex-col items-start gap-2">
-        <dt className="text-[11px] text-zinc-500 dark:text-zinc-400">Local time · Zagreb</dt>
+        <dt className="text-[11px] text-muted-foreground">Local time · Zagreb</dt>
         <dd className="text-xs leading-normal font-semibold">{now ? formatLocalTime(now) : "—"}</dd>
       </div>
       <div className="flex min-w-0 flex-col items-start gap-2">
-        <dt className="text-[11px] text-zinc-500 dark:text-zinc-400">Time difference</dt>
+        <dt className="text-[11px] text-muted-foreground">Time difference</dt>
         <dd className="text-xs leading-normal font-semibold">
           {now ? formatTimezoneDifference(now) : "—"}
         </dd>

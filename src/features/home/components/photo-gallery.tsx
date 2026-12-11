@@ -46,7 +46,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
       >
         {images.map((photo, index) => (
           <button
-            className="group relative aspect-[0.7] cursor-pointer overflow-hidden rounded-sm bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 dark:bg-zinc-800"
+            className="group relative aspect-[0.7] cursor-pointer overflow-hidden rounded-sm bg-surface-inset focus-visible:outline-2 focus-visible:outline-offset-2"
             key={photo.src}
             type="button"
             aria-haspopup="dialog"
@@ -64,21 +64,19 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
           </button>
         ))}
       </div>
-      <p className="mt-3 text-[10px] text-zinc-500 dark:text-zinc-400">
-        Select an image to view it larger.
-      </p>
+      <p className="mt-3 text-[10px] text-muted-foreground">Select an image to view it larger.</p>
 
       <dialog
         ref={dialogRef}
         onClose={() => setActiveImage(null)}
         onClick={handleBackdropClick}
         aria-label="Appearance image preview"
-        className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-225 overflow-y-auto rounded-md border border-zinc-200 bg-white p-4 text-zinc-950 shadow-2xl backdrop:bg-black/80 sm:w-[calc(100%-3rem)] dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+        className="m-auto max-h-[92dvh] w-[calc(100%-2rem)] max-w-225 overflow-y-auto rounded-md border border-surface-border bg-card p-4 text-card-foreground shadow-2xl backdrop:bg-black/80 sm:w-[calc(100%-3rem)]"
       >
-        <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[10px] font-semibold tracking-[0.07em] text-zinc-500 dark:text-zinc-400">
+        <div className="flex items-center justify-between gap-4 pb-3 font-mono text-[10px] font-semibold tracking-[0.07em] text-muted-foreground">
           <span>IMAGE PREVIEW</span>
           <button
-            className="flex size-8 cursor-pointer items-center justify-center rounded border border-zinc-300 text-sm text-zinc-950 hover:bg-zinc-100 focus-visible:outline-2 dark:border-zinc-700 dark:text-zinc-100 dark:hover:bg-zinc-800"
+            className="flex size-8 cursor-pointer items-center justify-center rounded border border-input text-sm text-foreground hover:bg-muted focus-visible:outline-2"
             type="button"
             onClick={closeImage}
             aria-label="Close image preview"
@@ -88,7 +86,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
         </div>
         {activeImage && (
           <>
-            <div className="relative h-[min(64svh,630px)] w-full bg-zinc-200 dark:bg-zinc-800">
+            <div className="relative h-[min(64svh,630px)] w-full bg-surface-inset">
               <AppImage
                 src={activeImage.src}
                 alt={activeImage.caption}
@@ -99,7 +97,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
               />
             </div>
             <div className="pt-4">
-              <p className="text-[11px] leading-normal text-zinc-600 dark:text-zinc-400">
+              <p className="text-[11px] leading-normal text-muted-foreground">
                 {activeImage.caption}
               </p>
             </div>

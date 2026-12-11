@@ -33,17 +33,11 @@ type RootLayoutProps = Readonly<{ children: ReactNode }>;
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang={site.language} suppressHydrationWarning>
-      <body
-        className={cn(
-          dmSans.variable,
-          ibmPlexMono.variable,
-          "min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100",
-        )}
-      >
+      <body className={cn(dmSans.variable, ibmPlexMono.variable, "min-h-svh")}>
         <ThemeProvider>
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-2 focus:text-zinc-950 focus:shadow-lg"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-sm focus:bg-card focus:px-4 focus:py-2 focus:text-card-foreground focus:shadow-lg"
           >
             Skip to content
           </a>

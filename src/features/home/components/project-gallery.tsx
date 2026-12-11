@@ -48,7 +48,7 @@ export default function ProjectGallery() {
   );
 
   const navigationClassName =
-    "flex size-11 cursor-pointer items-center justify-center rounded border border-zinc-300 text-sm hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent dark:border-zinc-700 dark:hover:bg-zinc-800 dark:disabled:hover:bg-transparent";
+    "flex size-11 cursor-pointer items-center justify-center rounded border border-input text-sm hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent";
 
   return (
     <div
@@ -106,8 +106,8 @@ export default function ProjectGallery() {
               aria-label={`${index + 1} of ${projects.length}: ${project.name}`}
               inert={index !== activeIndex}
             >
-              <article className="flex h-full flex-col rounded-md border border-zinc-200 bg-white p-5 sm:p-7 dark:border-zinc-700 dark:bg-zinc-900">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[0.075em] text-zinc-500 dark:text-zinc-400">
+              <article className="flex h-full flex-col rounded-md border border-surface-border bg-card p-5 text-card-foreground sm:p-7">
+                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[0.075em] text-muted-foreground">
                   <span>{project.category}</span>
                   <span>
                     {String(index + 1).padStart(2, "0")} / {project.kind}
@@ -116,19 +116,15 @@ export default function ProjectGallery() {
                 <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
                   {project.name}
                 </h3>
-                <p className="text-sm leading-[1.85] text-zinc-700 dark:text-zinc-300">
-                  {project.description}
-                </p>
-                <p className="mt-3 text-xs leading-[1.8] text-zinc-500 dark:text-zinc-400">
-                  {project.detail}
-                </p>
+                <p className="text-sm leading-[1.85] text-foreground/80">{project.description}</p>
+                <p className="mt-3 text-xs leading-[1.8] text-muted-foreground">{project.detail}</p>
                 {project.install && (
-                  <div className="mt-7 border-y border-zinc-200 py-5 dark:border-zinc-700">
-                    <p className="mb-3 font-mono text-[10px] font-medium tracking-[0.075em] text-zinc-500 dark:text-zinc-400">
+                  <div className="mt-7 border-y border-surface-border py-5">
+                    <p className="mb-3 font-mono text-[10px] font-medium tracking-[0.075em] text-muted-foreground">
                       INSTALL
                     </p>
                     {project.install.type === "command" ? (
-                      <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-zinc-950 dark:text-zinc-100">
+                      <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-foreground">
                         {project.install.command}
                       </code>
                     ) : (
@@ -192,7 +188,7 @@ export default function ProjectGallery() {
           </svg>
         </button>
         <span
-          className="min-w-12 text-center font-mono text-xs text-zinc-500 tabular-nums dark:text-zinc-400"
+          className="min-w-12 text-center font-mono text-xs text-muted-foreground tabular-nums"
           aria-live="polite"
           aria-atomic="true"
         >

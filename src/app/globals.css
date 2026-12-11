@@ -1,9 +1,131 @@
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 
-/* next-themes adds the `dark` class to <html>. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-surface-section: var(--surface-section);
+  --color-surface-panel: var(--surface-panel);
+  --color-surface-inset: var(--surface-inset);
+  --color-surface-feature: var(--surface-feature);
+  --color-surface-border: var(--surface-border);
+  --color-skeleton: var(--skeleton);
   --font-sans: var(--font-dm-sans, ui-sans-serif), system-ui, sans-serif;
   --font-mono: var(--font-ibm-plex-mono, ui-monospace), monospace;
+}
+
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #09090b;
+  --primary: #09090b;
+  --primary-foreground: #fafafa;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #52525b;
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
+  --border: #e4e4e7;
+  --input: #d4d4d8;
+  --ring: #71717a;
+  --destructive: #b91c1c;
+  --card: #fff;
+  --card-foreground: #09090b;
+  --surface-section: #f4f4f5;
+  --surface-panel: #fff;
+  --surface-inset: #e4e4e7;
+  --surface-feature: #e4e4e7;
+  --skeleton: #e4e4e7;
+  --surface-border: #e4e4e7;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #101010;
+  --foreground: #f4f4f5;
+  --primary: #f4f4f5;
+  --primary-foreground: #09090b;
+  --secondary: #27272a;
+  --secondary-foreground: #f4f4f5;
+  --muted: #27272a;
+  --muted-foreground: #a1a1aa;
+  --accent: #27272a;
+  --accent-foreground: #f4f4f5;
+  --border: #27272a;
+  --input: #3f3f46;
+  --ring: #a1a1aa;
+  --destructive: #f87171;
+  --card: #18181b;
+  --card-foreground: #f4f4f5;
+  --surface-section: #18181b;
+  --surface-panel: #18181b;
+  --surface-inset: #27272a;
+  --surface-feature: #27272a;
+  --skeleton: #27272a;
+  --surface-border: #3f3f46;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* Shared keyboard focus and hidden behavior. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

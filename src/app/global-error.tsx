@@ -11,7 +11,7 @@ import "./globals.css";
 export default function GlobalErrorPage({ reset }: ErrorPageProps) {
   return (
     <html lang={site.language} suppressHydrationWarning>
-      <body className="min-h-svh bg-[#fafafa] font-sans text-zinc-950 antialiased dark:bg-[#101010] dark:text-zinc-100">
+      <body className="min-h-svh">
         <ThemeProvider>
           <main id="main-content" tabIndex={-1}>
             <ErrorContent

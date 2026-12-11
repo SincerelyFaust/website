@@ -20,8 +20,8 @@ export default function SectionIntro({
 }: SectionIntroProps) {
   return (
     <div>
-      <p className="mb-6 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-zinc-600 dark:text-zinc-400">
-        {number} <span className="inline-block h-px w-6 bg-zinc-300 dark:bg-zinc-700" /> {label}
+      <p className="mb-6 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-muted-foreground">
+        {number} <span className="inline-block h-px w-6 bg-input" /> {label}
       </p>
       <h2
         id={headingId}

@@ -14,8 +14,8 @@ export default function Hero() {
         <ThemeToggle />
       </div>
       <div className="max-w-200">
-        <p className="mb-7 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-zinc-600 dark:text-zinc-400">
-          <span className="h-px w-5 bg-zinc-950 dark:bg-zinc-100" /> FRONT-END & MOBILE DEVELOPER
+        <p className="mb-7 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-muted-foreground">
+          <span className="h-px w-5 bg-foreground" /> FRONT-END & MOBILE DEVELOPER
         </p>
         <h1
           id="hero-title"
@@ -23,9 +23,9 @@ export default function Hero() {
         >
           Hi, I’m Marin.
           <br />
-          <span className="text-zinc-500 dark:text-zinc-400">I build for the web and beyond.</span>
+          <span className="text-muted-foreground">I build for the web and beyond.</span>
         </h1>
-        <p className="mb-8 max-w-127.5 text-[15px] leading-[1.9] text-zinc-600 sm:text-base dark:text-zinc-400">
+        <p className="mb-8 max-w-127.5 text-[15px] leading-[1.9] text-muted-foreground sm:text-base">
           I build production apps that feel fast, clean, and reliable—with an eye for thoughtful
           interfaces and a better developer experience.
         </p>

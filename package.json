@@ -22,7 +22,10 @@
     "check:build": "pnpm run check && pnpm run build"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@phosphor-icons/react": "^2.1.10",
     "@vinext/cloudflare": "^1.5.1",
+    "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "embla-carousel-react": "^8.6.0",
     "next-themes": "^0.4.6",
@@ -51,6 +54,7 @@
     "knip": "^6.55.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.75.0",

@@ -15,7 +15,7 @@ export default function OpenSource() {
           <br />
           shared.
         </SectionIntro>
-        <p className="mt-5 max-w-75 text-sm leading-[1.85] text-zinc-600 dark:text-zinc-400">
+        <p className="mt-5 max-w-75 text-sm leading-[1.85] text-muted-foreground">
           Small, practical tools and applications I build and share with other developers.
         </p>
         <ActionAnchor

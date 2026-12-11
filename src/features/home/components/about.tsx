@@ -15,13 +15,13 @@ export default function About() {
           I’m a front-end and mobile developer focused on building production apps that feel fast,
           clean, and reliable.
         </p>
-        <p className="mb-5 text-sm leading-[1.95] text-zinc-600 dark:text-zinc-400">
+        <p className="mb-5 text-sm leading-[1.95] text-muted-foreground">
           I’m most passionate about software development and developer experience (DX): reducing
           friction, keeping codebases maintainable, and making delivery predictable. I enjoy setting
           up solid foundations—shared UI patterns, reusable modules, automation scripts, and CI
           checks—so teams can move quickly without breaking things.
         </p>
-        <p className="mb-5 text-sm leading-[1.95] text-zinc-600 dark:text-zinc-400">
+        <p className="mb-5 text-sm leading-[1.95] text-muted-foreground">
           When I’m building, I care about performance, state management, realtime behavior, and
           clean UX. I like owning features end-to-end, from implementation to release, and I’m
           happiest when the product and the workflow both feel smooth.
