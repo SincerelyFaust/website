@@ -4,43 +4,44 @@ import { ActionAnchor } from "@/components/ui/action-link";
 import { socialPaths } from "@/config/routes";
 import { profile } from "@/config/site";
 
+import HomeSection from "./home-section";
+import SectionIntro from "./section-intro";
+
 export default function Hero() {
   return (
-    <section
-      className="relative mx-auto w-[calc(100%-2.5rem)] max-w-280 pt-28 pb-20 sm:w-[calc(100%-4rem)] md:pt-36 md:pb-28 lg:w-[calc(100%-6rem)]"
-      aria-labelledby="hero-title"
+    <HomeSection
+      id="hero"
+      headingId="hero-title"
+      layout="standalone"
+      className="border-t-0 pt-28 md:pt-36"
     >
       <div className="absolute top-7 right-0 md:top-10">
         <ThemeToggle />
       </div>
-      <div className="max-w-200">
-        <p className="mb-7 flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-muted-foreground">
-          <span className="h-px w-5 bg-foreground" /> FRONT-END & MOBILE DEVELOPER
-        </p>
-        <h1
-          id="hero-title"
-          className="mb-7 text-[clamp(2.5rem,7.5vw,4.375rem)] leading-[1.09] font-semibold tracking-[-0.055em] md:text-[clamp(2.5rem,4.85vw,4.375rem)]"
-        >
-          Hi, I’m Marin.
-          <br />
-          <span className="text-muted-foreground">I build for the web and beyond.</span>
-        </h1>
-        <p className="mb-8 max-w-127.5 text-[15px] leading-[1.9] text-muted-foreground sm:text-base">
-          I build production apps that feel fast, clean, and reliable—with an eye for thoughtful
-          interfaces and a better developer experience.
-        </p>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-          <ActionAnchor
-            href={socialPaths.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Explore my GitHub profile"
-          >
-            GitHub
-          </ActionAnchor>
-          <ActionAnchor href={`mailto:${profile.email}`}>Email</ActionAnchor>
-        </div>
-      </div>
-    </section>
+      <SectionIntro
+        as="h1"
+        label="FRONT-END & MOBILE DEVELOPER"
+        headingId="hero-title"
+        size="large"
+        description="I build production apps that feel fast, clean, and reliable—with an eye for thoughtful interfaces and a better developer experience."
+        actions={
+          <>
+            <ActionAnchor
+              href={socialPaths.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Explore my GitHub profile"
+            >
+              GitHub
+            </ActionAnchor>
+            <ActionAnchor href={`mailto:${profile.email}`}>Email</ActionAnchor>
+          </>
+        }
+      >
+        Hi, I’m Marin.
+        <br />
+        <span className="text-muted-foreground">I build for the web and beyond.</span>
+      </SectionIntro>
+    </HomeSection>
   );
 }

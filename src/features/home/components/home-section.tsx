@@ -6,28 +6,42 @@ type HomeSectionProps = Readonly<{
   id: string;
   headingId: string;
   children: ReactNode;
-  variant?: "default" | "contact";
-}>;
+  className?: string;
+}> &
+  (
+    | Readonly<{ layout: "standalone"; intro?: never }>
+    | Readonly<{ layout: "split"; intro: ReactNode }>
+  );
 
-/** Shared structure for the four homepage sections. */
+/** Standalone bookends and responsive two-column content sections. */
 export default function HomeSection({
   id,
   headingId,
   children,
-  variant = "default",
+  className,
+  layout,
+  intro,
 }: HomeSectionProps) {
   return (
     <section
       id={id}
       aria-labelledby={headingId}
       className={cn(
-        "mx-auto grid w-[calc(100%-2.5rem)] max-w-280 grid-cols-1 border-t border-border sm:w-[calc(100%-4rem)] lg:w-[calc(100%-6rem)]",
-        variant === "contact"
-          ? "gap-16 pt-20 pb-12 md:gap-24 md:pt-28 md:pb-16"
-          : "gap-8 py-20 md:grid-cols-[.84fr_1.16fr] md:gap-x-[clamp(2.75rem,10vw,8.75rem)] md:py-24",
+        "relative border-t border-border pt-20 pb-20",
+        layout === "standalone"
+          ? "flex flex-col gap-16 md:gap-24 md:pt-28 md:pb-28"
+          : "grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,.84fr)_minmax(0,1.16fr)] md:gap-x-[clamp(2.75rem,10vw,8.75rem)] md:pt-24 md:pb-24",
+        className,
       )}
     >
-      {children}
+      {layout === "split" ? (
+        <>
+          <div className="min-w-0">{intro}</div>
+          <div className="min-w-0">{children}</div>
+        </>
+      ) : (
+        children
+      )}
     </section>
   );
 }

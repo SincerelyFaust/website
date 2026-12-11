@@ -1,28 +1,34 @@
 import { appearances } from "../data/appearances";
 import HomeSection from "./home-section";
 import PhotoGallery from "./photo-gallery";
+import SectionCard from "./section-card";
 import SectionIntro from "./section-intro";
 
 export default function Appearances() {
   return (
-    <HomeSection id="appearances" headingId="appearances-title">
-      <SectionIntro number="03" label="APPEARANCES" headingId="appearances-title">
-        Sharing ideas
-        <br />
-        beyond the screen.
-      </SectionIntro>
-      <div>
+    <HomeSection
+      id="appearances"
+      headingId="appearances-title"
+      layout="split"
+      intro={
+        <SectionIntro number="03" label="APPEARANCES" headingId="appearances-title">
+          Sharing ideas
+          <br />
+          beyond the screen.
+        </SectionIntro>
+      }
+    >
+      <div className="space-y-4">
         {appearances.map((appearance) => (
-          <article
-            className="rounded-md border border-surface-border bg-card p-4 text-card-foreground sm:p-7"
+          <SectionCard
             key={appearance.panel}
+            meta={
+              <>
+                <span className="font-semibold text-card-foreground">{appearance.conference}</span>
+                <span className="hidden min-[401px]:inline">CONFERENCE / PANEL</span>
+              </>
+            }
           >
-            <div className="mb-6 flex items-center justify-between gap-4 font-mono text-[10px] tracking-wider">
-              <span className="font-semibold">{appearance.conference}</span>
-              <span className="hidden text-[9px] text-muted-foreground min-[401px]:inline">
-                CONFERENCE / PANEL
-              </span>
-            </div>
             <h3 className="mb-2.5 max-w-120 text-[clamp(1.25rem,2.1vw,1.5rem)] leading-[1.3] font-semibold tracking-[-0.035em]">
               {appearance.panel}
             </h3>
@@ -41,7 +47,7 @@ export default function Appearances() {
               </ul>
             </div>
             <PhotoGallery conference={appearance.conference} images={appearance.images} />
-          </article>
+          </SectionCard>
         ))}
       </div>
     </HomeSection>

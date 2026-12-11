@@ -11,6 +11,7 @@ import { ActionAnchor } from "@/components/ui/action-link";
 import { cn } from "@/lib/utils";
 
 import { projects } from "../data/projects";
+import SectionCard from "./section-card";
 
 type GestureStart = Readonly<{
   x: number;
@@ -108,13 +109,17 @@ export default function ProjectGallery() {
               aria-label={`${index + 1} of ${projects.length}: ${project.name}`}
               inert={index !== activeIndex}
             >
-              <article className="flex h-full flex-col rounded-md border border-surface-border bg-card p-5 text-card-foreground sm:p-7">
-                <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[0.075em] text-muted-foreground">
-                  <span>{project.category}</span>
-                  <span>
-                    {String(index + 1).padStart(2, "0")} / {project.kind}
-                  </span>
-                </div>
+              <SectionCard
+                className="flex h-full flex-col"
+                meta={
+                  <>
+                    <span>{project.category}</span>
+                    <span>
+                      {String(index + 1).padStart(2, "0")} / {project.kind}
+                    </span>
+                  </>
+                }
+              >
                 <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
                   {project.name}
                 </h3>
@@ -162,7 +167,7 @@ export default function ProjectGallery() {
                     </ActionAnchor>
                   ))}
                 </div>
-              </article>
+              </SectionCard>
             </div>
           ))}
         </div>

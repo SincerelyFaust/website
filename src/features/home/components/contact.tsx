@@ -6,6 +6,8 @@ import { InstagramLogoIcon } from "@phosphor-icons/react/dist/ssr/InstagramLogo"
 import { LinkedinLogoIcon } from "@phosphor-icons/react/dist/ssr/LinkedinLogo";
 import { TwitterLogoIcon } from "@phosphor-icons/react/dist/ssr/TwitterLogo";
 
+import { ActionAnchor } from "@/components/ui/action-link";
+
 import { socialPaths, socialRoutes } from "@/config/routes";
 import { profile } from "@/config/site";
 
@@ -21,21 +23,26 @@ const socialIcons = {
 
 export default function Contact() {
   return (
-    <HomeSection id="contact" headingId="contact-title" variant="contact">
-      <div>
-        <SectionIntro number="04" label="CONTACT" headingId="contact-title" size="large">
-          Have something in mind?
-        </SectionIntro>
-        <p className="my-6 max-w-160 text-sm leading-[1.8] text-muted-foreground">
-          Whether it’s a project, an idea, or just a conversation—feel free to reach out.
-        </p>
-        <a
-          className="inline-flex items-center gap-4 border-b border-foreground pb-2 text-[clamp(1.063rem,2.1vw,1.563rem)] font-medium tracking-[-0.04em] hover:text-muted-foreground"
-          href={`mailto:${profile.email}`}
-        >
-          {profile.email}
-        </a>
-      </div>
+    <HomeSection
+      id="contact"
+      headingId="contact-title"
+      layout="standalone"
+      className="pb-12 md:pb-16"
+    >
+      <SectionIntro
+        number="04"
+        label="CONTACT"
+        headingId="contact-title"
+        size="large"
+        description="Whether it’s a project, an idea, or just a conversation—feel free to reach out."
+        actions={
+          <ActionAnchor href={`mailto:${profile.email}`} className="text-base sm:text-lg">
+            {profile.email}
+          </ActionAnchor>
+        }
+      >
+        Have something in mind?
+      </SectionIntro>
       <div className="mx-auto w-full max-w-120 text-center">
         <nav
           aria-label="Social links"
