@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 import { CaretLeftIcon } from "@phosphor-icons/react/dist/csr/CaretLeft";
 import { CaretRightIcon } from "@phosphor-icons/react/dist/csr/CaretRight";
@@ -13,22 +13,15 @@ import { cn } from "@/lib/utils";
 import { projects } from "../data/projects";
 import SectionCard from "./section-card";
 
-type GestureStart = Readonly<{
-  x: number;
-  y: number;
-  pointerId: number;
-}>;
-
 /** One project at a time, with swipe gestures and numbered navigation. */
 export default function ProjectGallery() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     align: "start",
     loop: false,
-    duration: 0,
-    watchDrag: false,
+    duration: 25,
+    breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } },
+    watchDrag: (_api, event) => !(event.target instanceof Element && event.target.closest("code")),
   });
-  const gestureStart = useRef<GestureStart | null>(null);
-  const suppressClick = useRef(false);
 
   const subscribe = useCallback(
     (onStoreChange: () => void) => {
@@ -60,45 +53,7 @@ export default function ProjectGallery() {
       aria-roledescription="carousel"
       aria-label="Open source projects"
     >
-      <div
-        ref={emblaRef}
-        className="touch-pan-y touch-pinch-zoom overflow-hidden"
-        onPointerDown={(event) => {
-          if (!event.isPrimary || event.button !== 0) return;
-          suppressClick.current = false;
-          gestureStart.current = {
-            x: event.clientX,
-            y: event.clientY,
-            pointerId: event.pointerId,
-          };
-        }}
-        onPointerUp={(event) => {
-          const start = gestureStart.current;
-          if (!start || start.pointerId !== event.pointerId) return;
-          gestureStart.current = null;
-
-          const dx = event.clientX - start.x;
-          const dy = event.clientY - start.y;
-          if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
-
-          suppressClick.current = true;
-          if (dx < 0) emblaApi?.scrollNext(true);
-          else emblaApi?.scrollPrev(true);
-        }}
-        onPointerCancel={() => {
-          gestureStart.current = null;
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse") gestureStart.current = null;
-        }}
-        onClickCapture={(event) => {
-          if (!suppressClick.current || event.detail === 0) return;
-          suppressClick.current = false;
-          event.preventDefault();
-          event.stopPropagation();
-        }}
-        onDragStart={(event) => event.preventDefault()}
-      >
+      <div ref={emblaRef} className="touch-pan-y touch-pinch-zoom overflow-hidden">
         <div className="flex touch-pan-y touch-pinch-zoom items-stretch gap-4">
           {projects.map((project, index) => (
             <div
@@ -178,7 +133,7 @@ export default function ProjectGallery() {
           className={navigationClassName}
           aria-label="Previous project"
           disabled={!emblaApi || activeIndex === 0}
-          onClick={() => emblaApi?.scrollPrev(true)}
+          onClick={() => emblaApi?.scrollPrev()}
         >
           <CaretLeftIcon className="size-4" aria-hidden="true" />
         </button>
@@ -194,7 +149,7 @@ export default function ProjectGallery() {
           className={navigationClassName}
           aria-label="Next project"
           disabled={!emblaApi || activeIndex === projects.length - 1}
-          onClick={() => emblaApi?.scrollNext(true)}
+          onClick={() => emblaApi?.scrollNext()}
         >
           <CaretRightIcon className="size-4" aria-hidden="true" />
         </button>
