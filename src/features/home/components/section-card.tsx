@@ -3,13 +3,21 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type SectionCardProps = Readonly<{
-  meta: ReactNode;
+  meta: Readonly<{ primary: string; secondary: string; hideSecondaryOnSmallScreens?: boolean }>;
+  title: string;
+  description?: ReactNode;
   children: ReactNode;
   className?: string;
 }>;
 
 /** Common surface and metadata treatment for homepage content cards. */
-export default function SectionCard({ meta, children, className }: SectionCardProps) {
+export default function SectionCard({
+  meta,
+  title,
+  description,
+  children,
+  className,
+}: SectionCardProps) {
   return (
     <article
       className={cn(
@@ -18,8 +26,15 @@ export default function SectionCard({ meta, children, className }: SectionCardPr
       )}
     >
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] font-medium tracking-[0.075em] text-muted-foreground">
-        {meta}
+        <span className="font-semibold text-card-foreground">{meta.primary}</span>
+        <span className={cn(meta.hideSecondaryOnSmallScreens && "hidden min-[401px]:inline")}>
+          {meta.secondary}
+        </span>
       </div>
+      <h3 className="mb-3 text-[clamp(1.375rem,2.4vw,1.75rem)] leading-[1.25] font-semibold tracking-[-0.04em]">
+        {title}
+      </h3>
+      {description && <p className="text-sm leading-[1.85] text-muted-foreground">{description}</p>}
       {children}
     </article>
   );

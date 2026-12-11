@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 
 import { projects } from "../data/projects";
 import { useSwipe } from "../hooks/use-swipe";
+import CardLabel from "./card-label";
 import SectionCard from "./section-card";
 
 /** One project at a time, with swipe gestures and numbered navigation. */
@@ -49,25 +50,17 @@ export default function ProjectGallery() {
           >
             <SectionCard
               className="flex h-full flex-col"
-              meta={
-                <>
-                  <span>{project.category}</span>
-                  <span>
-                    {String(index + 1).padStart(2, "0")} / {project.kind}
-                  </span>
-                </>
-              }
+              title={project.name}
+              description={project.description}
+              meta={{
+                primary: project.category,
+                secondary: `${String(index + 1).padStart(2, "0")} / ${project.kind}`,
+              }}
             >
-              <h3 className="mb-4 text-[clamp(1.5rem,2.6vw,2rem)] leading-tight font-semibold tracking-[-0.045em]">
-                {project.name}
-              </h3>
-              <p className="text-sm leading-[1.85] text-foreground/80">{project.description}</p>
               <p className="mt-3 text-xs leading-[1.8] text-muted-foreground">{project.detail}</p>
               {project.install && (
                 <div className="mt-7 border-y border-surface-border py-5">
-                  <p className="mb-3 font-mono text-[10px] font-medium tracking-[0.075em] text-muted-foreground">
-                    INSTALL
-                  </p>
+                  <CardLabel>INSTALL</CardLabel>
                   {project.install.type === "command" ? (
                     <code className="block overflow-x-auto font-mono text-xs leading-6 whitespace-pre text-foreground">
                       {project.install.command}

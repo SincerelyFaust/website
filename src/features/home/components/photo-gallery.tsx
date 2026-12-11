@@ -10,6 +10,7 @@ import Lightbox from "yet-another-react-lightbox-lite";
 import { AppImage } from "@/components/ui/app-image";
 
 import type { GalleryImage } from "../types";
+import CardLabel from "./card-label";
 
 import "yet-another-react-lightbox-lite/styles.css";
 
@@ -31,9 +32,7 @@ export default function PhotoGallery({ conference, images }: PhotoGalleryProps) 
   return (
     <>
       <div role="group" aria-label={`${conference} images`} className="mt-2">
-        <p className="mb-3 font-mono text-[10px] tracking-wider text-muted-foreground">
-          PHOTO GALLERY
-        </p>
+        <CardLabel>PHOTO GALLERY</CardLabel>
         <div className="grid grid-cols-3 gap-2 sm:gap-3">
           {images.map((photo, index) => (
             <button

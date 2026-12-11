@@ -13,6 +13,7 @@ import { profile } from "@/config/site";
 
 import HomeSection from "./home-section";
 import SectionIntro from "./section-intro";
+import SectionRule from "./section-rule";
 
 const socialIcons = {
   [socialPaths.github]: GithubLogoIcon,
@@ -44,27 +45,23 @@ export default function Contact() {
         Have something in mind?
       </SectionIntro>
       <div className="mx-auto w-full max-w-120 text-center">
-        <nav
-          aria-label="Social links"
-          className="flex flex-wrap items-center justify-between gap-1 sm:gap-3"
-        >
+        <nav aria-label="Social links" className="flex items-center justify-between gap-1 sm:gap-3">
           {socialRoutes.map((social, index) => {
             const SocialIcon = socialIcons[social.href];
 
             return (
               <Fragment key={social.href}>
-                {index > 0 && (
-                  <span aria-hidden="true" className="text-xs text-muted-foreground select-none">
-                    |
-                  </span>
-                )}
+                {index > 0 && <SectionRule orientation="vertical" />}
                 <a
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md py-2 text-xs whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground sm:gap-2 sm:text-sm"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md py-2 text-[11px] whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground min-[360px]:text-xs sm:gap-2 sm:text-sm"
                 >
-                  <SocialIcon className="size-3.5 shrink-0 sm:size-4" aria-hidden="true" />
+                  <SocialIcon
+                    className="size-3 shrink-0 min-[360px]:size-3.5 sm:size-4"
+                    aria-hidden="true"
+                  />
                   {social.label}
                 </a>
               </Fragment>

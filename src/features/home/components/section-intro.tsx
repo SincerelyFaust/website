@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import SectionRule from "./section-rule";
+
 type SectionIntroProps = Readonly<{
   number?: string;
   label: string;
@@ -30,7 +32,7 @@ export default function SectionIntro({
     <div className={cn("flex min-w-0 flex-col items-start", large ? "max-w-200 gap-6" : "gap-5")}>
       <p className="flex items-center gap-3 font-mono text-[10px] font-semibold tracking-[0.095em] text-muted-foreground">
         {number}
-        <span aria-hidden="true" className="h-px w-6 shrink-0 bg-input" />
+        <SectionRule />
         {label}
       </p>
       <Heading

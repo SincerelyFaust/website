@@ -22,17 +22,14 @@ export default function Appearances() {
         {appearances.map((appearance) => (
           <SectionCard
             key={appearance.panel}
-            meta={
-              <>
-                <span className="font-semibold text-card-foreground">{appearance.conference}</span>
-                <span className="hidden min-[401px]:inline">CONFERENCE / PANEL</span>
-              </>
-            }
+            title={appearance.panel}
+            description={appearance.track}
+            meta={{
+              primary: appearance.conference,
+              secondary: "CONFERENCE / PANEL",
+              hideSecondaryOnSmallScreens: true,
+            }}
           >
-            <h3 className="mb-2.5 max-w-120 text-[clamp(1.25rem,2.1vw,1.5rem)] leading-[1.3] font-semibold tracking-[-0.035em]">
-              {appearance.panel}
-            </h3>
-            <p className="text-[11px] leading-relaxed text-muted-foreground">{appearance.track}</p>
             <div className="mt-6 border-t border-surface-border pt-5 pb-4">
               <h4 className="mb-3 text-[11px] font-semibold">What I covered</h4>
               <ul className="space-y-2 text-xs leading-[1.7] text-muted-foreground">
