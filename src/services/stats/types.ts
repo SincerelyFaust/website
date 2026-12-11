@@ -14,14 +14,21 @@ const historySchema = z
   )
   .readonly();
 
+const contributionActivitySchema = z
+  .object({
+    contributions: historySchema,
+    commits: historySchema,
+    pullRequests: historySchema,
+    reviews: historySchema,
+    issues: historySchema,
+  })
+  .readonly();
+
 export const githubStatsSchema = z
   .object({
-    repositories: historySchema,
     stars: countSchema,
-    forks: countSchema,
     followers: countSchema,
-    contributions: historySchema.nullable(),
-    contributionStatus: z.enum(["available", "not-configured", "unavailable"]),
+    activity: contributionActivitySchema.nullable(),
     updatedAt: timestampSchema,
     stale: z.boolean(),
   })
@@ -39,6 +46,8 @@ export const npmStatsSchema = z
   .object({
     downloads: historySchema,
     packages: z.array(npmPackageStatsSchema).readonly(),
+    weeklyDownloads: countSchema.nullable(),
+    monthlyDownloads: countSchema.nullable(),
     through: z.iso.date(),
     updatedAt: timestampSchema,
     stale: z.boolean(),
@@ -47,6 +56,7 @@ export const npmStatsSchema = z
 
 export type AnnualCount = z.infer<typeof annualCountSchema>;
 export type CountHistory = z.infer<typeof historySchema>;
+export type ContributionActivity = z.infer<typeof contributionActivitySchema>;
 export type GitHubStats = z.infer<typeof githubStatsSchema>;
 export type NpmStats = z.infer<typeof npmStatsSchema>;
 export type NpmPackageStats = z.infer<typeof npmPackageStatsSchema>;

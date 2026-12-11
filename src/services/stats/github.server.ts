@@ -4,29 +4,39 @@ import { z } from "zod";
 import { statsConfig } from "@/config/stats";
 
 import { createStatsCache } from "./cache.server.ts";
-import { addCount, makeHistory } from "./history.ts";
-import { type CountHistory, type GitHubStats, countSchema, githubStatsSchema } from "./types.ts";
+import { makeHistory } from "./history.ts";
+import {
+  type ContributionActivity,
+  type GitHubStats,
+  countSchema,
+  githubStatsSchema,
+} from "./types.ts";
 
 const repositorySchema = z.object({
   id: countSchema,
   private: z.boolean(),
   fork: z.boolean(),
-  created_at: z.iso.datetime(),
   stargazers_count: countSchema,
-  forks_count: countSchema,
 });
-const profileSchema = z.object({ followers: countSchema, created_at: z.iso.datetime() });
+type Repository = z.infer<typeof repositorySchema>;
+const profileSchema = z.object({ followers: countSchema });
 const contributionYearsSchema = z.object({
   user: z.object({
     contributionsCollection: z.object({ contributionYears: z.array(z.int().min(2008).max(9999)) }),
   }),
 });
-const contributionsSchema = z.object({
-  user: z.record(
-    z.string(),
-    z.object({ contributionCalendar: z.object({ totalContributions: countSchema }) }),
-  ),
+const contributionCollectionSchema = z.object({
+  contributionCalendar: z.object({ totalContributions: countSchema }),
+  totalCommitContributions: countSchema,
+  totalPullRequestContributions: countSchema,
+  totalPullRequestReviewContributions: countSchema,
+  totalIssueContributions: countSchema,
 });
+const contributionsSchema = z.object({
+  user: z.record(z.string(), contributionCollectionSchema),
+});
+
+const apiHeaders = { "X-GitHub-Api-Version": "2022-11-28" };
 
 function makeOctokit(auth?: string): Octokit {
   return new Octokit({
@@ -34,25 +44,28 @@ function makeOctokit(auth?: string): Octokit {
     userAgent: "marinhedes-website",
     request: {
       fetch: (input, init) =>
-        fetch(input, { ...init, cache: "no-store", signal: AbortSignal.timeout(8000) }),
+        fetch(input, {
+          ...init,
+          cache: "no-store",
+          signal: AbortSignal.timeout(8000),
+        }),
     },
   });
 }
 
-async function getContributions(token: string): Promise<CountHistory> {
+async function getContributions(token: string): Promise<ContributionActivity> {
   const octokit = makeOctokit(token);
   const variables = { login: statsConfig.githubUsername };
   const response = contributionYearsSchema.parse(
     await octokit.graphql(
-      `
-    query ContributionYears($login: String!) {
-      user(login: $login) { contributionsCollection { contributionYears } }
-    }
-  `,
+      `query ContributionYears($login: String!) {
+        user(login: $login) { contributionsCollection { contributionYears } }
+      }`,
       variables,
     ),
   );
-  const currentYear = new Date().getUTCFullYear();
+  const now = new Date();
+  const currentYear = now.getUTCFullYear();
   const firstYear = Math.min(
     currentYear,
     ...response.user.contributionsCollection.contributionYears,
@@ -61,14 +74,26 @@ async function getContributions(token: string): Promise<CountHistory> {
     { length: currentYear - firstYear + 1 },
     (_, index) => currentYear - index,
   );
-  const counts = new Map<number, number>();
-  // Calendar-year ranges, rather than the rolling 90-day public events API.
+  const counts: Record<keyof ContributionActivity, Map<number, number>> = {
+    contributions: new Map(),
+    commits: new Map(),
+    pullRequests: new Map(),
+    reviews: new Map(),
+    issues: new Map(),
+  };
+  // Use calendar-year ranges and request all contribution metrics in the same query.
   for (let offset = 0; offset < years.length; offset += 5) {
     const batch = years.slice(offset, offset + 5);
     const fields = batch
       .map((year) => {
-        const end = year === currentYear ? new Date().toISOString() : `${year}-12-31T23:59:59Z`;
-        return `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${end}") { contributionCalendar { totalContributions } }`;
+        const end = year === currentYear ? now.toISOString() : `${year}-12-31T23:59:59Z`;
+        return `y${year}: contributionsCollection(from: "${year}-01-01T00:00:00Z", to: "${end}") {
+          contributionCalendar { totalContributions }
+          totalCommitContributions
+          totalPullRequestContributions
+          totalPullRequestReviewContributions
+          totalIssueContributions
+        }`;
       })
       .join("\n");
     const result = contributionsSchema.parse(
@@ -78,27 +103,32 @@ async function getContributions(token: string): Promise<CountHistory> {
       ),
     );
     for (const year of batch) {
-      const count = result.user[`y${year}`]?.contributionCalendar.totalContributions;
-      if (count === undefined) throw new Error("Missing GitHub contribution year");
-      counts.set(year, count);
+      const entry = result.user[`y${year}`];
+      if (!entry) throw new Error("Missing GitHub contribution year");
+      counts.contributions.set(year, entry.contributionCalendar.totalContributions);
+      counts.commits.set(year, entry.totalCommitContributions);
+      counts.pullRequests.set(year, entry.totalPullRequestContributions);
+      counts.reviews.set(year, entry.totalPullRequestReviewContributions);
+      counts.issues.set(year, entry.totalIssueContributions);
     }
   }
-  return makeHistory(counts);
+  return {
+    contributions: makeHistory(counts.contributions),
+    commits: makeHistory(counts.commits),
+    pullRequests: makeHistory(counts.pullRequests),
+    reviews: makeHistory(counts.reviews),
+    issues: makeHistory(counts.issues),
+  };
 }
 
 async function fetchGitHubStats(): Promise<GitHubStats> {
-  // Public repository information is always available without credentials.
+  // Public totals remain available without credentials or when optional history fails.
   const octokit = makeOctokit();
   const username = statsConfig.githubUsername;
-  const options = { username, headers: { "X-GitHub-Api-Version": "2022-11-28" } };
+  const options = { username, headers: apiHeaders };
   const profile = profileSchema.parse((await octokit.rest.users.getByUsername(options)).data);
-  const counts = new Map<number, number>();
-  const currentYear = new Date().getUTCFullYear();
-  for (let year = new Date(profile.created_at).getUTCFullYear(); year <= currentYear; year++)
-    counts.set(year, 0);
   const seen = new Set<number>();
-  let stars = 0;
-  let forks = 0;
+  const repositories: Repository[] = [];
   for await (const response of octokit.paginate.iterator(octokit.rest.repos.listForUser, {
     ...options,
     type: "owner",
@@ -107,29 +137,15 @@ async function fetchGitHubStats(): Promise<GitHubStats> {
     for (const repo of z.array(repositorySchema).parse(response.data)) {
       if (repo.private || repo.fork || seen.has(repo.id)) continue;
       seen.add(repo.id);
-      addCount(counts, new Date(repo.created_at).getUTCFullYear(), 1);
-      stars += repo.stargazers_count;
-      forks += repo.forks_count;
+      repositories.push(repo);
     }
   }
   const token = process.env.GITHUB_STATS_TOKEN?.trim();
-  let contributions: CountHistory | null = null;
-  let contributionStatus: GitHubStats["contributionStatus"] = "not-configured";
-  if (token) {
-    try {
-      contributions = await getContributions(token);
-      contributionStatus = "available";
-    } catch {
-      contributionStatus = "unavailable";
-    }
-  }
+  const activity = token ? await getContributions(token).catch(() => null) : null;
   return githubStatsSchema.parse({
-    repositories: makeHistory(counts),
-    stars,
-    forks,
+    stars: repositories.reduce((sum, repo) => sum + repo.stargazers_count, 0),
     followers: profile.followers,
-    contributions,
-    contributionStatus,
+    activity,
     updatedAt: new Date().toISOString(),
     stale: false,
   });

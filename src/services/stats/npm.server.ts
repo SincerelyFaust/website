@@ -40,7 +40,33 @@ async function discoverPackages(): Promise<readonly string[]> {
   return [...names].sort();
 }
 
-async function getPackageStats(name: string, through: string): Promise<NpmPackageStats> {
+type PackageSnapshot = Readonly<{
+  package: NpmPackageStats;
+  weeklyDownloads: number | null;
+  monthlyDownloads: number | null;
+}>;
+
+async function getRecentDownloads(
+  name: string,
+  since: string,
+  through: string,
+  days: 7 | 30,
+): Promise<number> {
+  const startDate = new Date(`${through}T00:00:00Z`);
+  startDate.setUTCDate(startDate.getUTCDate() - days + 1);
+  const rangeStart = startDate.toISOString().slice(0, 10);
+  const start = rangeStart < since ? since : rangeStart;
+  if (start > through) return 0;
+  const point = await fetchJson(
+    `${downloadsOrigin}${start}:${through}/${encodeURIComponent(name)}`,
+    pointSchema,
+  );
+  if (point.package !== name || point.start !== start || point.end !== through)
+    throw new Error("Incomplete npm download range");
+  return point.downloads;
+}
+
+async function getPackageStats(name: string, through: string): Promise<PackageSnapshot> {
   const encodedName = encodeURIComponent(name);
   const metadata = await fetchJson(`https://registry.npmjs.org/${encodedName}`, metadataSchema);
   const created = metadata.time.created.slice(0, 10);
@@ -58,28 +84,50 @@ async function getPackageStats(name: string, through: string): Promise<NpmPackag
       throw new Error("Incomplete npm download range");
     counts.set(year, point.downloads);
   }
-  return { name, since, downloads: makeHistory(counts) };
+  const weeklyDownloads = await getRecentDownloads(name, since, through, 7).catch(() => null);
+  const monthlyDownloads = await getRecentDownloads(name, since, through, 30).catch(() => null);
+  return {
+    package: { name, since, downloads: makeHistory(counts) },
+    weeklyDownloads,
+    monthlyDownloads,
+  };
+}
+
+function sumRecentDownloads(
+  snapshots: readonly PackageSnapshot[],
+  key: "weeklyDownloads" | "monthlyDownloads",
+): number | null {
+  let total = 0;
+  for (const snapshot of snapshots) {
+    const count = snapshot[key];
+    if (count === null) return null;
+    total += count;
+  }
+  return total;
 }
 
 async function fetchNpmStats(): Promise<NpmStats> {
   const names = await discoverPackages();
   const latest = await fetchJson(`${downloadsOrigin}last-day`, pointSchema);
   const through = latest.end;
-  const packages: NpmPackageStats[] = [];
+  const snapshots: PackageSnapshot[] = [];
   // Limit parallel upstream requests; package histories themselves are sequential.
   for (let offset = 0; offset < names.length; offset += 4) {
-    packages.push(
+    snapshots.push(
       ...(await Promise.all(
         names.slice(offset, offset + 4).map((name) => getPackageStats(name, through)),
       )),
     );
   }
+  const packages = snapshots.map((snapshot) => snapshot.package);
   const counts = new Map<number, number>();
   for (const item of packages) {
     for (const { year, count } of item.downloads.years) addCount(counts, year, count);
   }
   return npmStatsSchema.parse({
     packages,
+    weeklyDownloads: sumRecentDownloads(snapshots, "weeklyDownloads"),
+    monthlyDownloads: sumRecentDownloads(snapshots, "monthlyDownloads"),
     downloads: makeHistory(counts),
     through,
     updatedAt: new Date().toISOString(),
