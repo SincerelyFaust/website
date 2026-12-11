@@ -1,5 +1,7 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
+
 import { Menu } from "@base-ui/react/menu";
 import type { Icon } from "@phosphor-icons/react";
 import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
@@ -24,8 +26,19 @@ const options: readonly ThemeOption[] = [
   { value: "system", label: "System", icon: DesktopIcon },
 ];
 
+// next-themes reads the saved preference on the client. Keep SSR and
+// hydration consistent before displaying that preference.
+const subscribe = () => () => undefined;
+
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
+  const selectedTheme = mounted ? (theme ?? "system") : "system";
+  const ActiveIcon = options.find(({ value }) => value === selectedTheme)?.icon ?? DesktopIcon;
 
   return (
     <Menu.Root modal={false}>
@@ -40,13 +53,12 @@ export function ThemeToggle() {
           />
         }
       >
-        <SunIcon className="size-5 dark:hidden" aria-hidden="true" />
-        <MoonIcon className="hidden size-5 dark:block" aria-hidden="true" />
+        <ActiveIcon className="size-5" aria-hidden="true" />
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={8} className="z-60">
           <Menu.Popup className="min-w-36 rounded-xl border border-border bg-card p-1 text-sm text-card-foreground shadow-lg outline-none">
-            <Menu.RadioGroup value={theme ?? "system"} onValueChange={setTheme}>
+            <Menu.RadioGroup value={selectedTheme} onValueChange={setTheme}>
               {options.map(({ value, label, icon: Icon }) => (
                 <Menu.RadioItem
                   key={value}
