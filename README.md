@@ -34,15 +34,17 @@ Copy the example environment file:
 cp .env.example .env.local
 ```
 
-| Variable             | Required | Description                             |
-| -------------------- | -------- | --------------------------------------- |
-| `GITHUB_STATS_TOKEN` | No       | Enables GitHub contribution statistics. |
+| Variable             | Required for deployment | Description                                                        |
+| -------------------- | ----------------------- | ------------------------------------------------------------------ |
+| `GITHUB_STATS_TOKEN` | Yes                     | Authenticates GitHub requests and enables contribution statistics. |
 
-Generate a read-only token in [GitHub Settings](https://github.com/settings/tokens).
+Generate a token with the minimum necessary permissions in [GitHub Settings](https://github.com/settings/tokens). Only grant access to data you intend to expose through the public statistics API.
 
-For production, configure `GITHUB_STATS_TOKEN` as a secret in the Cloudflare Worker dashboard.
+For production, configure `GITHUB_STATS_TOKEN` as a runtime secret in the Cloudflare Worker dashboard (Workers & Pages → website → Settings → Variables and Secrets). The binding is declared in `cloudflare.config.ts` and must have a value for deployment. Configure it for previews as needed.
 
-Never commit actual credentials.
+For local development, `.env.local` is sufficient; a separate `.dev.vars` file is not needed. Without a local token, only public REST statistics are available, subject to GitHub's unauthenticated rate limit.
+
+Check Worker live logs for `GitHub stats refresh succeeded` or `GitHub stats refresh failed` to verify the configured token, upstream rate limits and retry delays. Never commit actual credentials.
 
 ## Build and Deploy
 

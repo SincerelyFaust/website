@@ -31,11 +31,13 @@ export function createStatsCache<T extends Snapshot>(load: () => Promise<T>): ()
 
 export async function statsResponse<T extends Snapshot>(
   getStats: () => Promise<T>,
+  retryAfterSeconds?: () => number,
 ): Promise<Response> {
   try {
     const stats = await getStats();
     return Response.json(stats, {
       headers: {
+        ...(stats.stale && retryAfterSeconds ? { "Retry-After": String(retryAfterSeconds()) } : {}),
         "Cache-Control": stats.stale
           ? `public, max-age=${statsCache.browserSeconds}, s-maxage=${statsCache.retrySeconds}`
           : `public, max-age=${statsCache.browserSeconds}, s-maxage=${statsCache.freshSeconds}, stale-while-revalidate=${statsCache.browserSeconds}`,
@@ -46,7 +48,10 @@ export async function statsResponse<T extends Snapshot>(
       { error: "Statistics are temporarily unavailable" },
       {
         status: 503,
-        headers: { "Cache-Control": "no-store", "Retry-After": String(statsCache.retrySeconds) },
+        headers: {
+          "Cache-Control": "no-store",
+          "Retry-After": String(retryAfterSeconds?.() ?? statsCache.retrySeconds),
+        },
       },
     );
   }

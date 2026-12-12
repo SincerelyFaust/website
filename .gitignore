@@ -15,6 +15,7 @@ next-env.d.ts
 # Local environment and secrets
 .env*
 !.env.example
+.dev.vars*
 *.pem
 
 # Miscellaneous

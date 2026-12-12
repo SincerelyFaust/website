@@ -17,6 +17,7 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       IMAGES: bindings.images(),
+      GITHUB_STATS_TOKEN: bindings.secret(),
     },
   }),
 });
