@@ -9,6 +9,13 @@ export default defineConfig({
     domains: ["marinhedes.com"],
     workersDev: true,
     previewUrls: true,
+    observability: {
+      logs: {
+        enabled: true,
+        invocationLogs: false,
+        persist: true,
+      },
+    },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
