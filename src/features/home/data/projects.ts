@@ -49,7 +49,7 @@ export const projects: readonly OpenSourceProject[] = [
     name: "react-fit-list",
     category: "REACT / TYPESCRIPT",
     description:
-      "A headless React utility for responsive lists that collapses overflowing items into a customizable disclosure.",
+      "A headless React utility for responsive lists with customizable overflow behavior.",
     detail:
       "Use the ready-to-use component or the headless hook when you want full control over the UI.",
     kind: "NPM PACKAGE",
