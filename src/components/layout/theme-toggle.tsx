@@ -9,6 +9,7 @@ import { DesktopIcon } from "@phosphor-icons/react/dist/csr/Desktop";
 import { MoonIcon } from "@phosphor-icons/react/dist/csr/Moon";
 import { SunIcon } from "@phosphor-icons/react/dist/csr/Sun";
 import { useTheme } from "next-themes";
+import { flushSync } from "react-dom";
 
 import { Button } from "@/components/ui/button";
 
@@ -31,7 +32,7 @@ const options: readonly ThemeOption[] = [
 const subscribe = () => () => undefined;
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, systemTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(
     subscribe,
     () => true,
@@ -39,6 +40,28 @@ export function ThemeToggle() {
   );
   const selectedTheme = mounted ? (theme ?? "system") : "system";
   const ActiveIcon = options.find(({ value }) => value === selectedTheme)?.icon ?? DesktopIcon;
+
+  function changeTheme(nextTheme: string) {
+    if (nextTheme === selectedTheme) return;
+
+    const nextResolvedTheme = nextTheme === "system" ? systemTheme : nextTheme;
+
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      nextResolvedTheme === resolvedTheme
+    ) {
+      setTheme(nextTheme);
+      return;
+    }
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(nextTheme));
+    });
+
+    // A skipped or interrupted animation must not affect the selected theme.
+    void transition.ready.catch(() => undefined);
+  }
 
   return (
     <Menu.Root modal={false}>
@@ -58,7 +81,7 @@ export function ThemeToggle() {
       <Menu.Portal>
         <Menu.Positioner align="end" sideOffset={8} className="z-60">
           <Menu.Popup className="min-w-36 rounded-xl border border-border bg-card p-1 text-sm text-card-foreground shadow-lg outline-none">
-            <Menu.RadioGroup value={selectedTheme} onValueChange={setTheme}>
+            <Menu.RadioGroup value={selectedTheme} onValueChange={changeTheme}>
               {options.map(({ value, label, icon: Icon }) => (
                 <Menu.RadioItem
                   key={value}

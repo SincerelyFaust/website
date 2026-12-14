@@ -120,6 +120,14 @@ button:focus-visible {
   display: none !important;
 }
 
+/* Crossfade the page when the user changes its theme. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(root) {
+    animation-duration: 250ms;
+    animation-timing-function: ease-in-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
