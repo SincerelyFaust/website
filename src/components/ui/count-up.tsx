@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { useContentReveal } from "@/components/ui/loading-content";
+
 type CountUpProps = {
   to: number | null | undefined;
 };
@@ -10,6 +12,7 @@ const durationMs = 900;
 const numberFormat = new Intl.NumberFormat("en-US");
 
 export function CountUp({ to }: CountUpProps) {
+  const reveal = useContentReveal(to === undefined);
   const ref = useRef<HTMLSpanElement>(null);
   const current = useRef(0);
   const started = useRef(false);
@@ -74,13 +77,22 @@ export function CountUp({ to }: CountUpProps) {
     };
   }, [to]);
 
-  const display = to === null ? "—" : numberFormat.format(to === undefined ? 0 : Math.round(value));
+  const display = to === null ? "—" : numberFormat.format(Math.round(value));
   const accessible =
     to === undefined ? "Loading" : to === null ? "Unavailable" : numberFormat.format(to);
 
   return (
     <span ref={ref}>
-      <span aria-hidden="true">{display}</span>
+      {to === undefined ? (
+        <span
+          aria-hidden="true"
+          className="inline-block h-[0.8em] w-[2.5ch] rounded-sm bg-skeleton motion-safe:animate-loading-pulse"
+        />
+      ) : (
+        <span aria-hidden="true" className={reveal}>
+          {display}
+        </span>
+      )}
       <span className="sr-only">{accessible}</span>
     </span>
   );

@@ -12,6 +12,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ActionAnchor } from "@/components/ui/action-link";
 import { Button } from "@/components/ui/button";
 import { CountUp } from "@/components/ui/count-up";
+import { LoadingContent } from "@/components/ui/loading-content";
 import { StatusMessage } from "@/components/ui/status-message";
 
 import { fetchGitHubStats, fetchNpmStats } from "@/services/stats/client";
@@ -275,32 +276,34 @@ export default function ActivityStats() {
           />
         )}
       </div>
-      {activeQuery.data || loading ? (
-        <>
-          {provider === "github" ? (
-            <GitHubContent stats={github.data} period={period} />
-          ) : (
-            <NpmContent stats={npm.data} period={period} />
-          )}
-          {activeQuery.data &&
-            !activeQuery.isFetching &&
-            (activeQuery.data.stale || activeQuery.isError) && (
-              <StatusMessage
-                className="mt-5"
-                title="Showing last available statistics"
-                compact
-                onRetry={() => void activeQuery.refetch()}
-                retryLabel="Refresh"
-              />
+      <LoadingContent loading={loading}>
+        {activeQuery.data || loading ? (
+          <>
+            {provider === "github" ? (
+              <GitHubContent stats={github.data} period={period} />
+            ) : (
+              <NpmContent stats={npm.data} period={period} />
             )}
-        </>
-      ) : (
-        <StatusMessage
-          title={`Couldn't load ${providerName} statistics`}
-          description="Statistics are temporarily unavailable."
-          onRetry={() => void activeQuery.refetch()}
-        />
-      )}
+            {activeQuery.data &&
+              !activeQuery.isFetching &&
+              (activeQuery.data.stale || activeQuery.isError) && (
+                <StatusMessage
+                  className="mt-5"
+                  title="Showing last available statistics"
+                  compact
+                  onRetry={() => void activeQuery.refetch()}
+                  retryLabel="Refresh"
+                />
+              )}
+          </>
+        ) : (
+          <StatusMessage
+            title={`Couldn't load ${providerName} statistics`}
+            description="Statistics are temporarily unavailable."
+            onRetry={() => void activeQuery.refetch()}
+          />
+        )}
+      </LoadingContent>
     </SectionCard>
   );
 }
