@@ -9,8 +9,10 @@ import { GithubLogoIcon } from "@phosphor-icons/react/dist/csr/GithubLogo";
 import { PackageIcon } from "@phosphor-icons/react/dist/csr/Package";
 import { useQuery } from "@tanstack/react-query";
 
-import { ActionAnchor, ActionButton } from "@/components/ui/action-link";
+import { ActionAnchor } from "@/components/ui/action-link";
 import { Button } from "@/components/ui/button";
+import { CountUp } from "@/components/ui/count-up";
+import { StatusMessage } from "@/components/ui/status-message";
 
 import { fetchGitHubStats, fetchNpmStats } from "@/services/stats/client";
 import type { StatsQueryKey } from "@/services/stats/constants";
@@ -21,23 +23,23 @@ import SectionCard from "./section-card";
 
 const githubQueryKey: StatsQueryKey = ["stats", "github"];
 const npmQueryKey: StatsQueryKey = ["stats", "npm"];
-const numberFormat = new Intl.NumberFormat("en-US");
 
-function formatNumber(count: number): string {
-  return numberFormat.format(count);
-}
-
-type Metric = Readonly<{ label: string; value: number }>;
+type Metric = Readonly<{ label: string; value: number | undefined }>;
 type MetricGridProps = Readonly<{ metrics: readonly Metric[] }>;
 
 function MetricGrid({ metrics }: MetricGridProps) {
   return (
-    <dl aria-live="polite" aria-atomic="true" className="grid grid-cols-2 gap-4 sm:gap-6">
+    <dl
+      aria-live="polite"
+      aria-atomic="true"
+      aria-busy={metrics.some(({ value }) => value === undefined)}
+      className="grid grid-cols-2 gap-4 sm:gap-6"
+    >
       {metrics.map(({ label, value }) => (
         <div key={label} className="min-w-0">
           <dt className="text-xs text-muted-foreground">{label}</dt>
           <dd className="mt-1 text-xl font-semibold tracking-tight wrap-break-word tabular-nums sm:text-2xl">
-            {formatNumber(value)}
+            <CountUp to={value} />
           </dd>
         </div>
       ))}
@@ -128,28 +130,20 @@ function PeriodSelector({ label, years, value, onChange }: PeriodSelectorProps) 
   );
 }
 
-type StatsStatusProps = Readonly<{ pending: boolean; retry: () => void }>;
+function GitHubContent({ stats, period }: Readonly<{ stats?: GitHubStats }> & PeriodProps) {
+  if (!stats) {
+    const labels = [
+      "Contributions",
+      "Stars",
+      "Followers",
+      "Commits",
+      "Pull requests",
+      "Reviews",
+      "Issues opened",
+    ];
+    return <MetricGrid metrics={labels.map((label) => ({ label, value: undefined }))} />;
+  }
 
-function StatsStatus({ pending, retry }: StatsStatusProps) {
-  return pending ? (
-    <div role="status" className="space-y-3">
-      <span className="sr-only">Loading statistics</span>
-      <div aria-hidden="true" className="h-9 w-1/2 rounded bg-skeleton motion-safe:animate-pulse" />
-      <div
-        aria-hidden="true"
-        className="h-3 w-full rounded bg-skeleton motion-safe:animate-pulse"
-      />
-      <div aria-hidden="true" className="h-3 w-2/3 rounded bg-skeleton motion-safe:animate-pulse" />
-    </div>
-  ) : (
-    <div role="status" className="text-sm text-muted-foreground">
-      <p>Statistics are temporarily unavailable.</p>
-      <ActionButton onClick={retry}>Try again</ActionButton>
-    </div>
-  );
-}
-
-function GitHubContent({ stats, period }: Readonly<{ stats: GitHubStats }> & PeriodProps) {
   const { activity } = stats;
   const metrics: readonly Metric[] = [
     ...(activity ? getHistoryMetric("Contributions", activity.contributions, period) : []),
@@ -172,26 +166,28 @@ function GitHubContent({ stats, period }: Readonly<{ stats: GitHubStats }> & Per
   return <MetricGrid metrics={metrics} />;
 }
 
-function NpmContent({ stats, period }: Readonly<{ stats: NpmStats }> & PeriodProps) {
-  const packages: readonly NpmPackageStats[] = stats.packages
+function NpmContent({ stats, period }: Readonly<{ stats?: NpmStats }> & PeriodProps) {
+  const packages: readonly NpmPackageStats[] = (stats?.packages ?? [])
     .filter((item) => getPeriodCount(item.downloads, period) !== undefined)
     .toSorted(
       (a, b) =>
         (getPeriodCount(b.downloads, period) ?? 0) - (getPeriodCount(a.downloads, period) ?? 0),
     );
-  const metrics: readonly Metric[] = [
-    ...getHistoryMetric("Downloads", stats.downloads, period),
-    ...(period === "total"
-      ? [
-          ...(stats.weeklyDownloads === null
-            ? []
-            : [{ label: "Last 7 days", value: stats.weeklyDownloads }]),
-          ...(stats.monthlyDownloads === null
-            ? []
-            : [{ label: "Last 30 days", value: stats.monthlyDownloads }]),
-        ]
-      : []),
-  ];
+  const metrics: readonly Metric[] = stats
+    ? [
+        ...getHistoryMetric("Downloads", stats.downloads, period),
+        ...(period === "total"
+          ? [
+              ...(stats.weeklyDownloads === null
+                ? []
+                : [{ label: "Last 7 days", value: stats.weeklyDownloads }]),
+              ...(stats.monthlyDownloads === null
+                ? []
+                : [{ label: "Last 30 days", value: stats.monthlyDownloads }]),
+            ]
+          : []),
+      ]
+    : ["Downloads", "Last 7 days", "Last 30 days"].map((label) => ({ label, value: undefined }));
 
   return (
     <>
@@ -211,7 +207,7 @@ function NpmContent({ stats, period }: Readonly<{ stats: NpmStats }> & PeriodPro
                   {item.name}
                 </ActionAnchor>
                 <span className="shrink-0 font-mono text-xs tabular-nums">
-                  {formatNumber(getPeriodCount(item.downloads, period) ?? 0)}
+                  <CountUp to={getPeriodCount(item.downloads, period)} />
                 </span>
               </li>
             ))}
@@ -229,13 +225,15 @@ export default function ActivityStats() {
   const github = useQuery({
     queryKey: githubQueryKey,
     queryFn: ({ signal }) => fetchGitHubStats(signal),
-    enabled: provider === "github",
   });
   const npm = useQuery({
     queryKey: npmQueryKey,
     queryFn: ({ signal }) => fetchNpmStats(signal),
-    enabled: provider === "npm",
   });
+
+  const activeQuery = provider === "github" ? github : npm;
+  const loading = !activeQuery.data && (activeQuery.isPending || activeQuery.isFetching);
+  const providerName = provider === "github" ? "GitHub" : "npm";
 
   const years =
     provider === "github"
@@ -277,25 +275,30 @@ export default function ActivityStats() {
           />
         )}
       </div>
-      {provider === "github" ? (
-        github.data ? (
-          <GitHubContent stats={github.data} period={period} />
-        ) : (
-          <StatsStatus
-            pending={github.isPending}
-            retry={() => {
-              void github.refetch();
-            }}
-          />
-        )
-      ) : npm.data ? (
-        <NpmContent stats={npm.data} period={period} />
+      {activeQuery.data || loading ? (
+        <>
+          {provider === "github" ? (
+            <GitHubContent stats={github.data} period={period} />
+          ) : (
+            <NpmContent stats={npm.data} period={period} />
+          )}
+          {activeQuery.data &&
+            !activeQuery.isFetching &&
+            (activeQuery.data.stale || activeQuery.isError) && (
+              <StatusMessage
+                className="mt-5"
+                title="Showing last available statistics"
+                compact
+                onRetry={() => void activeQuery.refetch()}
+                retryLabel="Refresh"
+              />
+            )}
+        </>
       ) : (
-        <StatsStatus
-          pending={npm.isPending}
-          retry={() => {
-            void npm.refetch();
-          }}
+        <StatusMessage
+          title={`Couldn't load ${providerName} statistics`}
+          description="Statistics are temporarily unavailable."
+          onRetry={() => void activeQuery.refetch()}
         />
       )}
     </SectionCard>
