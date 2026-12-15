@@ -21,15 +21,21 @@ export const appearances: readonly Appearance[] = [
     images: [
       {
         src: "/images/appearances/gamechanger/x-to-earn-1.webp",
+        width: 603,
+        height: 1304,
         caption: "Speaker profile card on the Game Changer website.",
       },
       {
         src: "/images/appearances/gamechanger/x-to-earn-2.webp",
+        width: 594,
+        height: 1320,
         caption:
           "On stage during the panel discussion (Web3 track: The Road to Mainstream Adoption).",
       },
       {
         src: "/images/appearances/gamechanger/x-to-earn-3.webp",
+        width: 603,
+        height: 1304,
         caption: "Conference agenda showing the scheduled X-to-Earn Apps panel slot.",
       },
     ],

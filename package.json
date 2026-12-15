@@ -26,6 +26,7 @@
     "@date-fns/tz": "^1.5.0",
     "@octokit/rest": "^22.0.1",
     "@phosphor-icons/react": "^2.1.10",
+    "@ramka/react": "0.1.1",
     "@siberiacancode/reactuse": "1.0.23",
     "@tanstack/react-query": "^5.108.7",
     "@vinext/cloudflare": "^1.5.1",
@@ -39,7 +40,6 @@
     "react-server-dom-webpack": "^19.3.1",
     "tailwind-merge": "^3.7.3",
     "vinext": "^1.4.8",
-    "yet-another-react-lightbox-lite": "2.1.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -59,7 +59,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
-    "knip": "^6.55.0",
+    "knip": "^6.56.0",
     "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "shadcn": "^4.24.1",
