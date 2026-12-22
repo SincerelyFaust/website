@@ -1,11 +1,11 @@
-import { Inter } from "next/font/google";
+import { DM_Sans } from "next/font/google";
 import localFont from "next/font/local";
 
-const inter = Inter({
+const dmSans = DM_Sans({
   subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-dm-sans",
 });
 
 const paperMono = localFont({
@@ -16,4 +16,4 @@ const paperMono = localFont({
   variable: "--font-paper-mono",
 });
 
-export const fontVariables = `${inter.variable} ${paperMono.variable}`;
+export const fontVariables = `${dmSans.variable} ${paperMono.variable}`;
