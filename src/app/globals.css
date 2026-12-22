@@ -28,8 +28,11 @@
   --color-skeleton: var(--skeleton);
   --animate-content-reveal: content-reveal 200ms ease-out;
   --animate-loading-pulse: loading-pulse 1800ms ease-in-out infinite;
-  --font-sans: var(--font-dm-sans, ui-sans-serif), system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono, ui-monospace), monospace;
+  --font-sans:
+    var(--font-inter, Inter), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-paper-mono, ui-monospace), SFMono-Regular, Menlo, Consolas, monospace;
+
+  --font-mono--font-feature-settings: "ss02" 1, "cv01" 1;
 }
 
 @keyframes loading-pulse {
